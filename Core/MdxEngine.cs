@@ -166,7 +166,7 @@ namespace LrcSyncEditor.Core
             if (!File.Exists(nativePath))
             {
                 throw new FileNotFoundException(
-                    "找不到原生 onnxruntime.dll(應與 exe 同目錄): " + nativePath,
+                    Strings.T("TextNativeOnnxruntimeDllFoundShouldSame") + nativePath,
                     nativePath);
             }
             SetDllDirectory(baseDir);
@@ -175,12 +175,12 @@ namespace LrcSyncEditor.Core
             {
                 int error = Marshal.GetLastWin32Error();
                 string hint = error == 193
-                    ? "(193 = 不是有效的 Win32 應用程式, 通常是 32/64 位元不符: onnxruntime.dll 為 win-x64, 程序必須 64 位元)"
+                    ? Strings.T("Text193ValidWin32ApplicationUsually32")
                     : error == 126
-                        ? "(126 = 找不到指定的模組, 通常是相依的 onnxruntime_providers_shared.dll 不在 exe 同目錄)"
+                        ? Strings.T("Text126SpecifiedModuleCouldFoundUsually")
                         : string.Empty;
                 throw new InvalidOperationException(string.Format(
-                    "LoadLibrary 預載 onnxruntime.dll 失敗，Win32 錯誤碼 {0}{1}。路徑: {2}",
+                    Strings.T("TextLoadLibraryFailedPreloadOnnxruntimeDllWin32"),
                     error, hint, nativePath));
             }
             _nativePreloaded = true;
@@ -226,7 +226,7 @@ namespace LrcSyncEditor.Core
             if (!File.Exists(modelPath))
             {
                 throw new FileNotFoundException(
-                    "找不到 " + ModelFileName + "(應與 exe 同目錄): " + modelPath,
+                    Strings.T("TextCouldFind") + ModelFileName + Strings.T("TextShouldSameFolderAsExe") + modelPath,
                     modelPath);
             }
 

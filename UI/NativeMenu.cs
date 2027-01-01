@@ -1,3 +1,4 @@
+using LrcSyncEditor.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -48,6 +49,11 @@ namespace LrcSyncEditor.UI
         public const int MenuRefresh = 1044;
         public const int MenuAbout = 1051;
         public const int MenuWhatsThis = 1052;
+        public const int MenuLanguageAuto = 1061;
+        public const int MenuLanguageChinese = 1062;
+        public const int MenuLanguageEnglish = 1063;
+        public const int MenuLanguageSimplifiedChinese = 1064;
+        public const int MenuLanguageJapanese = 1065;
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr CreateMenu();
@@ -68,6 +74,9 @@ namespace LrcSyncEditor.UI
         private static extern bool DrawMenuBar(IntPtr window);
 
         [DllImport("user32.dll")]
+        private static extern bool DestroyMenu(IntPtr menu);
+
+        [DllImport("user32.dll")]
         private static extern bool DeleteMenu(IntPtr menu, uint position, uint flags);
 
         [DllImport("user32.dll")]
@@ -79,66 +88,76 @@ namespace LrcSyncEditor.UI
             const uint MF_STRING = 0x0000;
             const uint MF_POPUP = 0x0010;
             const uint MF_SEPARATOR = 0x0800;
+            if (_mainMenu != IntPtr.Zero) DestroyMenu(_mainMenu);
             _mainMenu = CreateMenu();
 
             IntPtr file = CreatePopupMenu();
-            AppendMenu(file, MF_STRING, (IntPtr)MenuNew, "開新檔案(&N)\tCtrl+N");
+            AppendMenu(file, MF_STRING, (IntPtr)MenuNew, Strings.T("MenuNewNTCtrlN"));
             AppendMenu(file, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(file, MF_STRING, (IntPtr)MenuOpenAudio, "開啟音訊(&O)...");
-            AppendMenu(file, MF_STRING, (IntPtr)MenuOpenLrc, "開啟 LRC(&L)...");
+            AppendMenu(file, MF_STRING, (IntPtr)MenuOpenAudio, Strings.T("MenuOpenAudioO"));
+            AppendMenu(file, MF_STRING, (IntPtr)MenuOpenLrc, Strings.T("MenuOpenLRCL"));
             _recentMenu = CreatePopupMenu();
-            AppendMenu(file, MF_POPUP, _recentMenu, "最近使用的項目(&R)");
+            AppendMenu(file, MF_POPUP, _recentMenu, Strings.T("MenuRecentItemsR"));
             AppendMenu(file, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(file, MF_STRING, (IntPtr)MenuSave, "儲存(&S)\tCtrl+S");
-            AppendMenu(file, MF_STRING, (IntPtr)MenuSaveAs, "另存新檔(&A)...");
+            AppendMenu(file, MF_STRING, (IntPtr)MenuSave, Strings.T("MenuSaveSTCtrlS"));
+            AppendMenu(file, MF_STRING, (IntPtr)MenuSaveAs, Strings.T("MenuSaveAs"));
             AppendMenu(file, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(file, MF_STRING, (IntPtr)MenuExportVocal, "匯出人聲(&V)...");
-            AppendMenu(file, MF_STRING, (IntPtr)MenuExportAccompaniment, "匯出伴奏(&I)...");
+            AppendMenu(file, MF_STRING, (IntPtr)MenuExportVocal, Strings.T("MenuExportVocalsV"));
+            AppendMenu(file, MF_STRING, (IntPtr)MenuExportAccompaniment, Strings.T("MenuExportAccompanimentI"));
             AppendMenu(file, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(file, MF_STRING, (IntPtr)MenuExit, "結束(&X)");
-            AppendMenu(_mainMenu, MF_POPUP, file, "檔案(&F)");
+            AppendMenu(file, MF_STRING, (IntPtr)MenuExit, Strings.T("MenuExitX"));
+            AppendMenu(_mainMenu, MF_POPUP, file, Strings.T("MenuFileF"));
 
             IntPtr edit = CreatePopupMenu();
-            AppendMenu(edit, MF_STRING, (IntPtr)MenuUndo, "復原(&U)\tCtrl+Z");
-            AppendMenu(edit, MF_STRING, (IntPtr)MenuRedo, "重做(&R)\tCtrl+Y");
+            AppendMenu(edit, MF_STRING, (IntPtr)MenuUndo, Strings.T("MenuUndoUTCtrlZ"));
+            AppendMenu(edit, MF_STRING, (IntPtr)MenuRedo, Strings.T("MenuRedoRTCtrlY"));
             AppendMenu(edit, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(edit, MF_STRING, (IntPtr)MenuSyncLine, "同步選取行(&Y)");
+            AppendMenu(edit, MF_STRING, (IntPtr)MenuSyncLine, Strings.T("MenuSyncSelectedLineY"));
             AppendMenu(edit, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(edit, MF_STRING, (IntPtr)MenuVersionBackup, "儲存版本備份(&B)");
-            AppendMenu(edit, MF_STRING, (IntPtr)MenuSignatureInfo, "設定資訊(&I)...");
-            AppendMenu(_mainMenu, MF_POPUP, edit, "編輯(&E)");
+            AppendMenu(edit, MF_STRING, (IntPtr)MenuVersionBackup, Strings.T("MenuVersionBackupSaveB"));
+            AppendMenu(edit, MF_STRING, (IntPtr)MenuSignatureInfo, Strings.T("MenuSignatureInformationI"));
+            AppendMenu(_mainMenu, MF_POPUP, edit, Strings.T("MenuEditE"));
 
             IntPtr play = CreatePopupMenu();
-            AppendMenu(play, MF_STRING, (IntPtr)MenuPlay, "播放(&P)");
-            AppendMenu(play, MF_STRING, (IntPtr)MenuPause, "暫停(&A)");
-            AppendMenu(play, MF_STRING, (IntPtr)MenuStop, "停止(&S)");
+            AppendMenu(play, MF_STRING, (IntPtr)MenuPlay, Strings.T("MenuPlayP"));
+            AppendMenu(play, MF_STRING, (IntPtr)MenuPause, Strings.T("MenuPause"));
+            AppendMenu(play, MF_STRING, (IntPtr)MenuStop, Strings.T("MenuStopS"));
             AppendMenu(play, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(play, MF_STRING, (IntPtr)MenuPrevLine, "上一行歌詞(&B)");
-            AppendMenu(play, MF_STRING, (IntPtr)MenuNextLine, "下一行歌詞(&N)");
+            AppendMenu(play, MF_STRING, (IntPtr)MenuPrevLine, Strings.T("MenuPreviousLyricLineB"));
+            AppendMenu(play, MF_STRING, (IntPtr)MenuNextLine, Strings.T("MenuNextLyricLineN"));
             AppendMenu(play, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(play, MF_STRING, (IntPtr)MenuBack5, "倒退 5 秒(&J)");
-            AppendMenu(play, MF_STRING, (IntPtr)MenuForward5, "前進 5 秒(&K)");
-            AppendMenu(_mainMenu, MF_POPUP, play, "播放(&P)");
+            AppendMenu(play, MF_STRING, (IntPtr)MenuBack5, Strings.T("MenuBack5SecondsJ"));
+            AppendMenu(play, MF_STRING, (IntPtr)MenuForward5, Strings.T("MenuForward5SecondsK"));
+            AppendMenu(_mainMenu, MF_POPUP, play, Strings.T("MenuPlayP"));
 
             IntPtr align = CreatePopupMenu();
-            AppendMenu(align, MF_STRING, (IntPtr)MenuAutoAlign, "全部對齊(&A)");
+            AppendMenu(align, MF_STRING, (IntPtr)MenuAutoAlign, Strings.T("MenuAlignAll"));
             AppendMenu(align, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(align, MF_STRING, (IntPtr)MenuMagnet, "磁石(&M)");
-            AppendMenu(_mainMenu, MF_POPUP, align, "對齊(&A)");
+            AppendMenu(align, MF_STRING, (IntPtr)MenuMagnet, Strings.T("MenuMagnetM"));
+            AppendMenu(_mainMenu, MF_POPUP, align, Strings.T("MenuAlign"));
 
             IntPtr view = CreatePopupMenu();
-            AppendMenu(view, MF_STRING, (IntPtr)MenuFit, "全曲顯示(&F)");
-            AppendMenu(view, MF_STRING, (IntPtr)MenuPreview, "即時預覽(&P)");
-            AppendMenu(view, MF_STRING, (IntPtr)MenuSpectrogramFollowStems, "聲譜圖跟隨分軌(&S)");
+            AppendMenu(view, MF_STRING, (IntPtr)MenuFit, Strings.T("MenuFitWindowF"));
+            AppendMenu(view, MF_STRING, (IntPtr)MenuSpectrogramFollowStems, Strings.T("MenuSpectrogramFollowsStemsS"));
             AppendMenu(view, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(view, MF_STRING, (IntPtr)MenuRefresh, "重新整理(&R)\tF5");
-            AppendMenu(_mainMenu, MF_POPUP, view, "檢視(&V)");
+            AppendMenu(view, MF_STRING, (IntPtr)MenuPreview, Strings.T("MenuLivePreviewP"));
+            AppendMenu(view, MF_SEPARATOR, IntPtr.Zero, null);
+            AppendMenu(view, MF_STRING, (IntPtr)MenuRefresh, Strings.T("MenuRefreshRTF5"));
+            AppendMenu(_mainMenu, MF_POPUP, view, Strings.T("MenuViewV"));
 
             IntPtr help = CreatePopupMenu();
-            AppendMenu(help, MF_STRING, (IntPtr)MenuWhatsThis, "這是什麼說明(&W)");
+            IntPtr language = CreatePopupMenu();
+            AppendMenu(language, MF_STRING, (IntPtr)MenuLanguageAuto, "自動 (Auto)");
+            AppendMenu(language, MF_STRING, (IntPtr)MenuLanguageChinese, "繁體中文");
+            AppendMenu(language, MF_STRING, (IntPtr)MenuLanguageEnglish, "English");
+            AppendMenu(language, MF_STRING, (IntPtr)MenuLanguageSimplifiedChinese, "简体中文");
+            AppendMenu(language, MF_STRING, (IntPtr)MenuLanguageJapanese, "日本語");
+            AppendMenu(help, MF_POPUP, language, "語言 / Language");
             AppendMenu(help, MF_SEPARATOR, IntPtr.Zero, null);
-            AppendMenu(help, MF_STRING, (IntPtr)MenuAbout, "關於 LrcSyncEditor(&A)...");
-            AppendMenu(_mainMenu, MF_POPUP, help, "說明(&H)");
+            AppendMenu(help, MF_STRING, (IntPtr)MenuWhatsThis, Strings.T("MenuWhatSW"));
+            AppendMenu(help, MF_SEPARATOR, IntPtr.Zero, null);
+            AppendMenu(help, MF_STRING, (IntPtr)MenuAbout, Strings.T("MenuAboutLrcSyncEditor"));
+            AppendMenu(_mainMenu, MF_POPUP, help, Strings.T("MenuHelpH"));
 
             SetMenu(_owner.Handle, _mainMenu);
         }
@@ -154,6 +173,11 @@ namespace LrcSyncEditor.UI
             CheckMenuItem(_mainMenu, MenuPreview, MF_BYCOMMAND | (preview ? MF_CHECKED : MF_UNCHECKED));
             CheckMenuItem(_mainMenu, MenuSpectrogramFollowStems, MF_BYCOMMAND | (followStems ? MF_CHECKED : MF_UNCHECKED));
             CheckMenuItem(_mainMenu, MenuWhatsThis, MF_BYCOMMAND | (whatsThis ? MF_CHECKED : MF_UNCHECKED));
+            CheckMenuItem(_mainMenu, MenuLanguageAuto, MF_BYCOMMAND | (Strings.Selection == "auto" ? MF_CHECKED : MF_UNCHECKED));
+            CheckMenuItem(_mainMenu, MenuLanguageChinese, MF_BYCOMMAND | (Strings.Selection == "zh" ? MF_CHECKED : MF_UNCHECKED));
+            CheckMenuItem(_mainMenu, MenuLanguageEnglish, MF_BYCOMMAND | (Strings.Selection == "en" ? MF_CHECKED : MF_UNCHECKED));
+            CheckMenuItem(_mainMenu, MenuLanguageSimplifiedChinese, MF_BYCOMMAND | (Strings.Selection == "zh-cn" ? MF_CHECKED : MF_UNCHECKED));
+            CheckMenuItem(_mainMenu, MenuLanguageJapanese, MF_BYCOMMAND | (Strings.Selection == "ja" ? MF_CHECKED : MF_UNCHECKED));
             DrawMenuBar(_owner.Handle);
         }
 
@@ -169,7 +193,7 @@ namespace LrcSyncEditor.UI
             }
             if (recentItems.Count == 0)
             {
-                AppendMenu(_recentMenu, MF_STRING | MF_GRAYED, IntPtr.Zero, "(沒有記錄)");
+                AppendMenu(_recentMenu, MF_STRING | MF_GRAYED, IntPtr.Zero, Strings.T("MenuRecentItems"));
                 return;
             }
             for (int i = 0; i < recentItems.Count; i++)

@@ -298,7 +298,7 @@
             this.chkVocal.Checked = true;
             this.chkVocal.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkVocal.Location = new System.Drawing.Point(254, 5);
-            this.chkVocal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkVocal.Margin = new System.Windows.Forms.Padding(4);
             this.chkVocal.Name = "chkVocal";
             this.chkVocal.Size = new System.Drawing.Size(74, 42);
             this.chkVocal.TabIndex = 11;
@@ -316,7 +316,7 @@
             this.chkAccompaniment.Checked = true;
             this.chkAccompaniment.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkAccompaniment.Location = new System.Drawing.Point(336, 5);
-            this.chkAccompaniment.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkAccompaniment.Margin = new System.Windows.Forms.Padding(4);
             this.chkAccompaniment.Name = "chkAccompaniment";
             this.chkAccompaniment.Size = new System.Drawing.Size(74, 42);
             this.chkAccompaniment.TabIndex = 12;
@@ -334,7 +334,7 @@
             this.chkCurve.Checked = true;
             this.chkCurve.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkCurve.Location = new System.Drawing.Point(1587, 5);
-            this.chkCurve.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkCurve.Margin = new System.Windows.Forms.Padding(4);
             this.chkCurve.Name = "chkCurve";
             this.chkCurve.Size = new System.Drawing.Size(133, 42);
             this.chkCurve.TabIndex = 13;
@@ -352,7 +352,7 @@
             this.chkRiseBefore.Checked = true;
             this.chkRiseBefore.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkRiseBefore.Location = new System.Drawing.Point(1728, 5);
-            this.chkRiseBefore.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkRiseBefore.Margin = new System.Windows.Forms.Padding(4);
             this.chkRiseBefore.Name = "chkRiseBefore";
             this.chkRiseBefore.Size = new System.Drawing.Size(99, 42);
             this.chkRiseBefore.TabIndex = 14;
@@ -370,7 +370,7 @@
             this.chkRiseAfter.Checked = true;
             this.chkRiseAfter.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkRiseAfter.Location = new System.Drawing.Point(1835, 5);
-            this.chkRiseAfter.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkRiseAfter.Margin = new System.Windows.Forms.Padding(4);
             this.chkRiseAfter.Name = "chkRiseAfter";
             this.chkRiseAfter.Size = new System.Drawing.Size(99, 42);
             this.chkRiseAfter.TabIndex = 15;
@@ -388,7 +388,7 @@
             this.chkMagnet.Checked = true;
             this.chkMagnet.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkMagnet.Location = new System.Drawing.Point(1942, 5);
-            this.chkMagnet.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkMagnet.Margin = new System.Windows.Forms.Padding(4);
             this.chkMagnet.Name = "chkMagnet";
             this.chkMagnet.Size = new System.Drawing.Size(74, 42);
             this.chkMagnet.TabIndex = 10;
@@ -443,7 +443,7 @@
             this.splitMain.Panel2.Controls.Add(this.tableLyricEditor);
             this.splitMain.Panel2MinSize = 200;
             this.splitMain.Size = new System.Drawing.Size(2516, 1532);
-            this.splitMain.SplitterDistance = 1126;
+            this.splitMain.SplitterDistance = 720;
             this.splitMain.SplitterWidth = 10;
             this.splitMain.TabIndex = 2;
             // 
@@ -460,7 +460,7 @@
             this.tableUpper.RowCount = 2;
             this.tableUpper.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableUpper.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableUpper.Size = new System.Drawing.Size(2516, 1126);
+            this.tableUpper.Size = new System.Drawing.Size(2516, 720);
             this.tableUpper.TabIndex = 0;
             // 
             // panelTimelineHost
@@ -469,14 +469,14 @@
             this.panelTimelineHost.Location = new System.Drawing.Point(6, 4);
             this.panelTimelineHost.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.panelTimelineHost.Name = "panelTimelineHost";
-            this.panelTimelineHost.Size = new System.Drawing.Size(2504, 1101);
+            this.panelTimelineHost.Size = new System.Drawing.Size(2504, 695);
             this.panelTimelineHost.TabIndex = 0;
             this.toolTip2.SetToolTip(this.panelTimelineHost, "時間軸\r\n點選歌詞片段可同步選取編輯行。拖動片段時修改時間碼，點選或拖動聲譜圖區域可移動播放游標並試聽。");
             // 
             // hScrollBar
             // 
             this.hScrollBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.hScrollBar.Location = new System.Drawing.Point(0, 1109);
+            this.hScrollBar.Location = new System.Drawing.Point(0, 703);
             this.hScrollBar.Name = "hScrollBar";
             this.hScrollBar.Size = new System.Drawing.Size(2516, 17);
             this.hScrollBar.TabIndex = 1;
@@ -500,7 +500,7 @@
             this.tableLyricEditor.RowCount = 2;
             this.tableLyricEditor.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLyricEditor.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 84F));
-            this.tableLyricEditor.Size = new System.Drawing.Size(2516, 396);
+            this.tableLyricEditor.Size = new System.Drawing.Size(2516, 802);
             this.tableLyricEditor.TabIndex = 0;
             // 
             // panelLyricOptions
@@ -512,7 +512,7 @@
             this.panelLyricOptions.Location = new System.Drawing.Point(22, 16);
             this.panelLyricOptions.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.panelLyricOptions.Name = "panelLyricOptions";
-            this.panelLyricOptions.Size = new System.Drawing.Size(708, 280);
+            this.panelLyricOptions.Size = new System.Drawing.Size(708, 686);
             this.panelLyricOptions.TabIndex = 0;
             // 
             // groupSync
@@ -955,7 +955,7 @@
             this.txtLyricEditor.Multiline = true;
             this.txtLyricEditor.Name = "txtLyricEditor";
             this.txtLyricEditor.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtLyricEditor.Size = new System.Drawing.Size(866, 288);
+            this.txtLyricEditor.Size = new System.Drawing.Size(866, 694);
             this.txtLyricEditor.TabIndex = 1;
             this.toolTip2.SetToolTip(this.txtLyricEditor, "歌詞編輯視窗\r\n每行顯示一個時間碼與歌詞。點選歌詞片段或同步後，游標會移動到對應行。空白行寫成時間碼加一個空格以截斷上一行顯示。");
             this.txtLyricEditor.WordWrap = false;
@@ -966,7 +966,7 @@
             this.panelLyricButtons.Controls.Add(this.btnExternalEditor);
             this.panelLyricButtons.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelLyricButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.panelLyricButtons.Location = new System.Drawing.Point(752, 300);
+            this.panelLyricButtons.Location = new System.Drawing.Point(752, 706);
             this.panelLyricButtons.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.panelLyricButtons.Name = "panelLyricButtons";
             this.panelLyricButtons.Size = new System.Drawing.Size(866, 84);
@@ -1009,7 +1009,7 @@
             this.txtPreview.ReadOnly = true;
             this.tableLyricEditor.SetRowSpan(this.txtPreview, 2);
             this.txtPreview.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.None;
-            this.txtPreview.Size = new System.Drawing.Size(866, 372);
+            this.txtPreview.Size = new System.Drawing.Size(866, 778);
             this.txtPreview.TabIndex = 3;
             this.txtPreview.TabStop = false;
             this.txtPreview.Text = "";

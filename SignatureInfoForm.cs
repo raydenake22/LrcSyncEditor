@@ -1,3 +1,4 @@
+using LrcSyncEditor.Core;
 using System.Windows.Forms;
 
 namespace LrcSyncEditor
@@ -7,11 +8,15 @@ namespace LrcSyncEditor
         public SignatureInfoForm(string author, bool reEnabled,            string reValue, bool veEnabled, string veValue)
         {
             InitializeComponent();
+            Text = Strings.T("TextSignatureInformation");
+            lblAuthor.Text = Strings.T("LabelAuthorBy");
+            btnOk.Text = Strings.T("ButtonOK");
+            btnCancel.Text = Strings.T("ButtonCancel");
             txtAuthor.Text = author ?? string.Empty;
             chkRe.Checked = reEnabled;
-            chkRe.Text = "製作工具 [re:" + reValue + "]";
+            chkRe.Text = Strings.T("LabelToolRe") + reValue + "]";
             chkVe.Checked = veEnabled;
-            chkVe.Text = "版本 [ve:" + veValue + "]";
+            chkVe.Text = Strings.T("LabelVersionVe") + veValue + "]";
         }
 
         public string Author

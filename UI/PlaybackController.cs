@@ -43,7 +43,7 @@ namespace LrcSyncEditor.UI
         {
             if (_host.Audio == null)
             {
-                _host.SetStatus("並未載入音訊檔案。");
+                _host.SetStatus(Strings.T("StatusAudioFileLoaded"));
                 return;
             }
             if (_host.Player.IsPlaying && !_host.Player.IsPaused) return;
@@ -105,7 +105,7 @@ namespace LrcSyncEditor.UI
         {
             if (_host.Audio == null)
             {
-                _host.SetStatus("並未載入音訊檔案。");
+                _host.SetStatus(Strings.T("StatusAudioFileLoaded"));
                 return;
             }
             if (_host.Player.IsPlaying && !_host.Player.IsPaused)

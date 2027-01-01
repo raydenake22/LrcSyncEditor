@@ -353,7 +353,7 @@ namespace LrcSyncEditor.Core
         {
             if (IsOriginalVersionFile)
             {
-                throw new InvalidOperationException("無法覆寫原始版本 0 號(.00.lrc)，請開啟無序號的工作檔，然後再試一次。");
+                throw new InvalidOperationException(Strings.T("ErrorCannotOverwriteOriginalVersion0File"));
             }
 
             if (versionBackup)

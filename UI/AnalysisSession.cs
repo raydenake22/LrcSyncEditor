@@ -125,11 +125,11 @@ namespace LrcSyncEditor.UI
                         previousFramesDone = framesDone;
                         if (framesDone < partial.FrameCount)
                         {
-                            _host.SetStatus($"正在計算聲譜圖... {framesDone * 100 / partial.FrameCount}%");
+                            _host.SetStatus(Strings.Format("StatusComputingSpectrogram0", framesDone * 100 / partial.FrameCount));
                         }
-                        else if (_host.GetStatus != null && _host.GetStatus().StartsWith("正在計算聲譜圖"))
+                        else if (_host.GetStatus != null && _host.GetStatus().StartsWith(Strings.T("StatusComputingSpectrogram")))
                         {
-                            _host.SetStatus("已就緒。");
+                            _host.SetStatus(Strings.T("StatusReady"));
                         }
                     }));
                 }, token);
@@ -150,7 +150,7 @@ namespace LrcSyncEditor.UI
             _host.ProgressBar.Value = 0;
             _host.ProgressBar.Visible = true;
             _host.SetCurveReadySeconds(0.0);
-            _host.SetStatus("正在計算 MDX 人聲分離... 0%");
+            _host.SetStatus(Strings.T("StatusComputingMDXVocalSeparation0"));
             var thread =
                 new Thread(() =>
                 {
@@ -175,7 +175,7 @@ namespace LrcSyncEditor.UI
                                 if (percent == _progressPercent) return;
                                 _progressPercent = percent;
                                 _host.ProgressBar.Value = Math.Max(0, Math.Min(100, percent));
-                                _host.SetStatus($"正在計算 MDX 人聲分離... {percent}%");
+                                _host.SetStatus(Strings.Format("StatusComputingMDXVocalSeparation02", percent));
                             });
                         });
                         if (_host.Owner.IsDisposed || _host.Owner.Disposing) return;
@@ -201,7 +201,7 @@ namespace LrcSyncEditor.UI
                             _host.Timeline.VocalCurve = probabilities;
                             _host.Timeline.Invalidate();
                             _host.Sync.ProcessPendingSnaps();
-                            _host.SetStatus($"MDX 人聲分離已完成: {probabilities.Length} 個框架，已經過 {mdxStopwatch.Elapsed.TotalSeconds:0.0} 秒，曲線與人聲/伴奏分軌已就緒。");
+                            _host.SetStatus(Strings.Format("StatusMDXVocalSeparationComplete0Frames", probabilities.Length, mdxStopwatch.Elapsed.TotalSeconds));
                             if (_host.VocalEnabled != _host.AccompanimentEnabled)
                             {
                                 if (_host.Stem.PlaybackActive)
@@ -231,8 +231,8 @@ namespace LrcSyncEditor.UI
                             if (generation != _mdxGeneration) return;
                             MdxRunning = false;
                             _host.ProgressBar.Visible = false;
-                            _host.SetStatus("MDX 人聲分離失敗。");
-                            MessageBox.Show(_host.Owner, "MDX 人聲分離推理失敗。" + Environment.NewLine + Environment.NewLine + MdxEngine.DescribeException(ex), "發生錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            _host.SetStatus(Strings.T("StatusMDXVocalSeparationFailed"));
+                            MessageBox.Show(_host.Owner, Strings.T("DialogMDXVocalSeparationInferenceFailed") + Environment.NewLine + Environment.NewLine + MdxEngine.DescribeException(ex), Strings.T("DialogError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         });
                     }
                 })

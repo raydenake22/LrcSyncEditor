@@ -84,6 +84,7 @@
     <Compile Include="UI\TransportGlyph.cs" />
     <Compile Include="UI\UndoStack.cs" />
     <Compile Include="Core\TimelineMath.cs" />
+    <Compile Include="Core\Strings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

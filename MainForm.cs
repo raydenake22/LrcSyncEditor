@@ -43,12 +43,16 @@ namespace LrcSyncEditor
         private readonly StemController _stemController;
         private readonly PlaybackController _playback;
         private readonly AnalysisSession _analysis;
+        private Label _firstRunHint;
         private const double DefaultSplitterRatio = 0.64; // 下半區域高度可拖動調整，每次啟動回到預設比例。
 
 
         public MainForm()
         {
+            _settings.Load();
+            Strings.Initialize(_settings.GetString("Language", "auto"));
             InitializeComponent();
+            ApplyLanguage();
             ApplySystemIcon();
             _preview = new PreviewControl(txtPreview);
             _menu = new NativeMenu(this);
@@ -56,12 +60,13 @@ namespace LrcSyncEditor
             _whatsThis.ActiveChanged += active =>
             {
                 UpdateMenuChecks();
-                SetStatus(active ? "說明模式已開啟，點選任意控制項檢視詳細說明，按一下 Esc 取消。" : "說明模式已關閉。");
+                SetStatus(active ? Strings.T("StatusHelpModeClickAnyControlView") : Strings.T("StatusHelpModeOff"));
             };
             UpdateTitle();
             _menu.Create();
             txtLyricEditor.HideSelection = false;
             LoadSettings();
+            if (!_settings.FileExisted) ShowFirstRunHint();
             ApplySignatureSettings();
             _menu.RebuildRecent(_recentItems); // 選單在 LoadSettings 前建立，記錄讀入後重建子選單。
             KeyPreview = true;
@@ -78,7 +83,7 @@ namespace LrcSyncEditor
                     GetClips = () => _lrc.Clips,
                     SetStatus = SetStatus,
                     UpdatePreview = () => UpdatePreview(),
-                    SetPlayPauseText = playing => btnLyricPlay.Text = playing ? "暫停(&P)" : "播放(&P)",
+                    SetPlayPauseText = playing => btnLyricPlay.Text = playing ? Strings.T("MenuPauseP") : Strings.T("MenuPlayP"),
                     SetTimeText = text => lblPlaybackTime.Text = text
                 });
             _stemController = new StemController(
@@ -264,7 +269,6 @@ namespace LrcSyncEditor
             btnTransportPause.Click += (sender, e) => _playback.PausePlayback();
             btnTransportStop.Click += (sender, e) => { _playback.StopPlayback(); _playback.SeekTo(0.0); };
             btnTransportNext.Click += (sender, e) => _playback.SeekToNeighborClip(true);
-            var transportToolTip = new ToolTip();
             txtLyricEditor.TextChanged += _sync.OnLyricEditorTextChanged;
             txtLyricEditor.TextChanged += delegate
             {
@@ -322,7 +326,7 @@ namespace LrcSyncEditor
         private void UpdateTitle()
         {
             // 有檔案用檔名，沒有檔案時 '未命名'，已修改或文字區未套用變更時在最前面加 *。
-            string name = (_lrc != null && _lrc.FilePath != null) ? Path.GetFileName(_lrc.FilePath) : "未命名";
+            string name = (_lrc != null && _lrc.FilePath != null) ? Path.GetFileName(_lrc.FilePath) : Strings.T("TextUntitled");
             bool modified = _dirty || (_sync != null && _sync.IsDirty);
             Text = (modified ? "*" : string.Empty) + name + " - " + AppName + " v" + AppVersion;
         }
@@ -334,7 +338,7 @@ namespace LrcSyncEditor
         {
             using (var dialog = new OpenFileDialog())
             {
-                dialog.Filter = "音訊檔案|*.wav;*.flac;*.mp3;*.m4a;*.aac;*.wma;*.ogg;*.vocal|所有檔案|*.*";
+                dialog.Filter = Strings.T("TextAudioFilesWavFlacMp3M4a");
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
                     LoadWav(dialog.FileName);
@@ -347,7 +351,7 @@ namespace LrcSyncEditor
         {
             using (var dialog = new OpenFileDialog())
             {
-                dialog.Filter = "LRC 歌詞|*.lrc;*.txt|所有檔案|*.*";
+                dialog.Filter = Strings.T("TextLRCLyricsLrcTxtAllFiles");
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
                     LoadLrc(dialog.FileName);
@@ -365,7 +369,7 @@ namespace LrcSyncEditor
             string basePath = vocalOnly ? path.Substring(0, path.Length - ".vocal".Length) : path;
             try
             {
-                SetStatus("正在載入音訊...");
+                SetStatus(Strings.T("StatusLoadingAudio"));
                 Application.DoEvents();
 
                 _wav = FileSignature.Detect(path) == FileKind.Wave ? AudioBuffer.Load(path) : MediaFoundationDecoder.Decode(path); // 以檔案簽名辨識種類，不靠副檔名。
@@ -391,7 +395,7 @@ namespace LrcSyncEditor
                 _playback.UpdatePlaybackButtons();
                 _playback.UpdatePlaybackTimeLabel();
 
-                SetStatus($"已載入 {Path.GetFileName(path)}({_wav.Channels} 聲道, {_wav.SampleRate} Hz, {LrcDocument.FormatTime(_wav.DurationSeconds)})。");
+                SetStatus(Strings.Format("StatusLoaded01Channels2Hz", Path.GetFileName(path), _wav.Channels, _wav.SampleRate, LrcDocument.FormatTime(_wav.DurationSeconds)));
                 UpdateScrollBar();
 
                 // .vocal 檔案 (FLAC 人聲 + 標籤內曲線) 存在時自動載入，直接載入 .vocal 時只播人聲，曲線取標籤。
@@ -413,7 +417,7 @@ namespace LrcSyncEditor
                     _vocalCurveReadySeconds = _wav.DurationSeconds;
                     _timeline.VocalCurve = cachedCurve;
                     _timeline.Invalidate();
-                    SetStatus(_stems != null ? "已從 Vocal 檔案載入 MDX 曲線與分軌。" : "已從 .vocal 檔載入 MDX 人聲曲線。");
+                    SetStatus(_stems != null ? Strings.T("StatusLoadedMDXCurveStemsFromVocal") : Strings.T("StatusLoadedMDXVocalCurveFromVocal"));
                 }
                 else if (!vocalOnly)
                 {
@@ -469,8 +473,8 @@ namespace LrcSyncEditor
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "載入失敗", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                SetStatus("載入音訊失敗。");
+                MessageBox.Show(this, ex.Message, Strings.T("DialogLoadFailed"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                SetStatus(Strings.T("StatusFailedLoadAudio"));
             }
             finally
             {
@@ -517,7 +521,7 @@ namespace LrcSyncEditor
             _timeline.Invalidate();
             SetDirty(false);
             UpdateTitle();
-            SetStatus($"已開新檔案。受控記憶體 {GC.GetTotalMemory(false) / 1048576.0:0} MB，工作集 {System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 / 1048576.0:0} MB。");
+            SetStatus(Strings.Format("StatusNewFileStartedManagedMemory0", GC.GetTotalMemory(false) / 1048576.0, System.Diagnostics.Process.GetCurrentProcess().WorkingSet64 / 1048576.0));
 
             // 大陣列在 LOH 強制壓縮回收才會把區段還給系統。
             GC.Collect(2, GCCollectionMode.Forced, true, true);
@@ -538,7 +542,7 @@ namespace LrcSyncEditor
                 _timeline.SelectedClip = _lrc.Clips.Count > 0 ? _lrc.Clips[0] : null;
                 OnClipSelected(_timeline.SelectedClip);
                 _timeline.Invalidate();
-                SetStatus($"已載入 {Path.GetFileName(path)}，共 {_lrc.Clips.Count} 行歌詞。");
+                SetStatus(Strings.Format("StatusLoaded01LyricLines", Path.GetFileName(path), _lrc.Clips.Count));
                 UpdateTitle();
                 AddRecentItem(path);
                 if (loadPaired)
@@ -565,7 +569,7 @@ namespace LrcSyncEditor
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "載入歌詞失敗", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, Strings.T("DialogFailedLoadLyrics"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -587,7 +591,7 @@ namespace LrcSyncEditor
         {
             if (_lrc == null || _lrc.FilePath == null)
             {
-                SetStatus("並未開啟 LRC 檔案。");
+                SetStatus(Strings.T("StatusLRCFileOpen"));
                 return;
             }
             LoadLrc(_lrc.FilePath, false);
@@ -596,7 +600,7 @@ namespace LrcSyncEditor
 
         private bool ConfirmDiscardChanges()
         {
-            DialogResult result = MessageBox.Show(this, "要儲存變更嗎？", "警告", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+            DialogResult result = MessageBox.Show(this, Strings.T("DialogDoWantSaveChanges"), Strings.T("DialogWarning"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
             if (result == DialogResult.Cancel) return false;
             if (result == DialogResult.Yes) return SaveLrc();
             return true;
@@ -653,10 +657,10 @@ namespace LrcSyncEditor
             }
             if (_wav == null)
             {
-                SetStatus($"已設定 FFT 大小為 {fftSize}。");
+                SetStatus(Strings.Format("StatusFFTSizeSet0", fftSize));
                 return;
             }
-            SetStatus($"已設定 FFT 大小為 {fftSize}，正在重建聲譜圖。");
+            SetStatus(Strings.Format("StatusFFTSizeSet0RebuildingSpectrogram", fftSize));
             _analysis.StartSpectrogram(_wav.MidSource(), _wav.SampleRate);
         }
 
@@ -782,18 +786,18 @@ namespace LrcSyncEditor
         {
             if (_lrc == null || !_undo.CanUndo)
             {
-                SetStatus("沒有可復原的步驟。");
+                SetStatus(Strings.T("StatusThereNothingUndo"));
                 return;
             }
             ApplySnapshot(_undo.Undo(CaptureSnapshot()));
-            SetStatus("已復原上一步。");
+            SetStatus(Strings.T("StatusUndidLastStep"));
         }
 
         private void Redo()
         {
             if (_lrc == null || !_undo.CanRedo) return;
             ApplySnapshot(_undo.Redo(CaptureSnapshot()));
-            SetStatus("已重做。");
+            SetStatus(Strings.T("StatusRedone"));
         }
 
         #endregion
@@ -813,13 +817,13 @@ namespace LrcSyncEditor
             if (_lrc.FilePath == null && !_dirty &&
                 string.IsNullOrWhiteSpace(txtLyricEditor.Text))
             {
-                SetStatus("沒有要儲存的內容。");
+                SetStatus(Strings.T("StatusThereNothingSave"));
                 return false;
             }
             if (!_dirty && _lrc.FilePath != null)
             {
                 _sync.RefreshLyricEditorText(true);
-                SetStatus("檔案未變更。");
+                SetStatus(Strings.T("StatusFileHasChanged"));
                 return true;
             }
             try
@@ -829,7 +833,7 @@ namespace LrcSyncEditor
                     // 從零建立的新檔案: 第一次儲存先選路徑，預設與音訊檔案相同路徑。
                     using (var dialog = new SaveFileDialog())
                     {
-                        dialog.Filter = "LRC 歌詞|*.lrc|所有檔案|*.*";
+                        dialog.Filter = Strings.T("TextLRCLyricsLrcAllFiles");
                         dialog.DefaultExt = "lrc";
                         dialog.AddExtension = true;
                         if (_wav != null)
@@ -839,30 +843,30 @@ namespace LrcSyncEditor
                         }
                         else
                         {
-                            dialog.FileName = "未命名.lrc";
+                            dialog.FileName = Strings.T("TextUntitledLrc");
                         }
                         if (dialog.ShowDialog(this) != DialogResult.OK)
                         {
-                            SetStatus("已取消儲存。");
+                            SetStatus(Strings.T("StatusSaveCanceled"));
                             return false;
                         }
                         string savedPath = _lrc.SaveToNewFile(dialog.FileName);
                         _sync.RefreshLyricEditorText(true);
                         SetDirty(false);
                         UpdateTitle();
-                        SetStatus($"已儲存到 {Path.GetFileName(savedPath)}。");
+                        SetStatus(Strings.Format("StatusSaved0", Path.GetFileName(savedPath)));
                         return true;
                     }
                 }
                 string versionPath = _lrc.Save(_versionBackup);
                 _sync.RefreshLyricEditorText(true);
                 SetDirty(false);
-                SetStatus(_versionBackup ? $"已儲存，並產生版本 {Path.GetFileName(versionPath)}。" : $"已儲存 {Path.GetFileName(versionPath)}。");
+                SetStatus(_versionBackup ? Strings.Format("StatusSavedCreatedVersion0", Path.GetFileName(versionPath)) : Strings.Format("StatusSaved02", Path.GetFileName(versionPath)));
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "發生錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, Strings.T("DialogError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -965,6 +969,116 @@ namespace LrcSyncEditor
             lblSpectrogramContrast.Text = TimelineMath.ContrastSliderLabel(trkSpectrogramContrast.Value);
         }
 
+        /// <summary>依目前語言套用設計器控制項文字與工具提示，設計器保留繁體中文原值。</summary>
+        private void ApplyLanguage()
+        {
+            chkVocal.Text = Strings.T("LabelVocals");
+            chkAccompaniment.Text = Strings.T("LabelAccompaniment");
+            chkCurve.Text = Strings.T("LabelMDXCurve");
+            chkRiseBefore.Text = Strings.T("LabelBeforeLine");
+            chkRiseAfter.Text = Strings.T("LabelAfterLine");
+            chkMagnet.Text = Strings.T("LabelMagnet");
+            lblSpectrogramContrast.Text = Strings.T("LabelSpectrogramContrast2");
+            groupSync.Text = Strings.T("LabelSyncOptions");
+            btnSyncSelected.Text = Strings.T("MenuSyncSelectedLineS");
+            chkAutoSnap.Text = Strings.T("MenuSnapVocalsV");
+            radAlignBefore.Text = Strings.T("LabelAlignBeforeLine");
+            radAlignAfter.Text = Strings.T("LabelAlignAfterLine");
+            radAlignNearest.Text = Strings.T("LabelAlignNearestLine");
+            btnAutoAlignAll.Text = Strings.T("ButtonAlignAll");
+            btnAutoAlignSelected.Text = Strings.T("ButtonAutoAlign");
+            lblEmptyEndThreshold.Text = Strings.T("LabelEmptyLineEndThreshold");
+            lblNearestRange.Text = Strings.T("LabelNearestSearchRange");
+            groupOffset.Text = Strings.T("LabelOffset");
+            groupPlayback.Text = Strings.T("LabelPlaybackOptions");
+            lblPlaybackTimeCaption.Text = Strings.T("LabelPlaybackTime");
+            // 各語言標籤長度不同，相鄰控制項依實際寬度接續排列，不用固定座標。
+            numSnapTolerance.Left = chkAutoSnap.Right + 12;
+            lblSnapToleranceUnit.Left = numSnapTolerance.Right + 10;
+            numEmptyEndThreshold.Left = lblEmptyEndThreshold.Right + 12;
+            numNearestRange.Left = lblNearestRange.Right + 12;
+            lblNearestRangeUnit.Left = numNearestRange.Right + 10;
+            radAlignAfter.Left = radAlignBefore.Right + 12;
+            radAlignNearest.Left = radAlignAfter.Right + 12;
+            lblPlaybackTime.Left = lblPlaybackTimeCaption.Right + 6;
+            btnLyricPlay.Text = Strings.T("MenuPlayP");
+            btnSaveLyric.Text = Strings.T("ButtonSave");
+            btnExternalEditor.Text = Strings.T("ButtonOpenExternalEditor");
+            lblStatus.Text = Strings.T("StatusReady");
+            UpdateTitle();
+            toolTip2.SetToolTip(panelInspector, Strings.T("HelpPlaybackDisplayToolbarRNTransportControls"));
+            toolTip1.SetToolTip(btnTransportPrev, Strings.T("TooltipGoPreviousLyricLine"));
+            toolTip2.SetToolTip(btnTransportPrev, Strings.T("HelpPreviousLineRNMovesPlayCursor"));
+            toolTip1.SetToolTip(btnTransportPlay, Strings.T("TooltipPlay"));
+            toolTip2.SetToolTip(btnTransportPlay, Strings.T("HelpPlayRNPlaysFromPlayCursor"));
+            toolTip1.SetToolTip(btnTransportPause, Strings.T("TooltipPause"));
+            toolTip2.SetToolTip(btnTransportPause, Strings.T("HelpPauseRNStopsAtCurrentPosition"));
+            toolTip1.SetToolTip(btnTransportStop, Strings.T("TooltipStop"));
+            toolTip2.SetToolTip(btnTransportStop, Strings.T("HelpStopRNStopsPlaybackMovesPlay"));
+            toolTip1.SetToolTip(btnTransportNext, Strings.T("TooltipGoNextLyricLine"));
+            toolTip2.SetToolTip(btnTransportNext, Strings.T("HelpNextLineRNMovesPlayCursor"));
+            toolTip2.SetToolTip(panelSpacer, Strings.T("HelpEmptySpaceRNThisPlaceholderCan"));
+            toolTip1.SetToolTip(chkVocal, Strings.T("TooltipToggleVocalStem"));
+            toolTip2.SetToolTip(chkVocal, Strings.T("HelpVocalsRNWithOnlyVocalsEnabled"));
+            toolTip1.SetToolTip(chkAccompaniment, Strings.T("TooltipToggleAccompanimentStem"));
+            toolTip2.SetToolTip(chkAccompaniment, Strings.T("HelpAccompanimentRNWithOnlyAccompanimentEnabled"));
+            toolTip1.SetToolTip(chkCurve, Strings.T("TooltipShowHideMDXVocalCurve"));
+            toolTip2.SetToolTip(chkCurve, Strings.T("HelpMDXCurveRNTheGreenCurve"));
+            toolTip1.SetToolTip(chkRiseBefore, Strings.T("TooltipShowHideBeforeLines"));
+            toolTip2.SetToolTip(chkRiseBefore, Strings.T("HelpBeforeLineRNTheLastVocal"));
+            toolTip1.SetToolTip(chkRiseAfter, Strings.T("TooltipShowHideAfterLines"));
+            toolTip2.SetToolTip(chkRiseAfter, Strings.T("HelpAfterLineRNTheFirstVocal"));
+            toolTip1.SetToolTip(chkMagnet, Strings.T("TooltipToggleLyricClipSnapping"));
+            toolTip2.SetToolTip(chkMagnet, Strings.T("HelpMagnetRNWhenDraggedNearPlay"));
+            toolTip1.SetToolTip(lblSpectrogramContrast, Strings.T("TooltipAdjustSpectrogramContrast"));
+            toolTip2.SetToolTip(lblSpectrogramContrast, Strings.T("HelpSpectrogramContrastRNMoveRightIncrease"));
+            toolTip2.SetToolTip(panelTimelineHost, Strings.T("HelpTimelineRNClickLyricClipSelect"));
+            toolTip2.SetToolTip(hScrollBar, Strings.T("HelpHorizontalScrollBarRNViewsOther"));
+            toolTip2.SetToolTip(groupSync, Strings.T("HelpSyncOptionsRNSettingsSyncingAuto"));
+            toolTip1.SetToolTip(btnSyncSelected, Strings.T("TooltipSyncSelectedLyricCurrentPlaybackTime"));
+            toolTip2.SetToolTip(btnSyncSelected, Strings.T("HelpSyncSelectedLineRNInsertsUpdates"));
+            toolTip1.SetToolTip(chkAutoSnap, Strings.T("TooltipAutomaticallyCorrectVocalPositionWhenSyncing"));
+            toolTip2.SetToolTip(chkAutoSnap, Strings.T("HelpSnapVocalsRNLyricLinesSnap"));
+            toolTip1.SetToolTip(radAlignBefore, Strings.T("TooltipUseBeforeLineAsAutoAlign"));
+            toolTip2.SetToolTip(radAlignBefore, Strings.T("HelpAlignBeforeLineRNSearchesOnly"));
+            toolTip1.SetToolTip(radAlignAfter, Strings.T("TooltipUseAfterLineAsAutoAlign"));
+            toolTip2.SetToolTip(radAlignAfter, Strings.T("HelpAlignAfterLineRNSearchesOnly"));
+            toolTip1.SetToolTip(radAlignNearest, Strings.T("TooltipUseNearestReferenceLineAutoAlign"));
+            toolTip2.SetToolTip(radAlignNearest, Strings.T("HelpAlignNearestLineRNSearchesBefore"));
+            toolTip2.SetToolTip(numSnapTolerance, Strings.T("HelpSnapToleranceRNInMillisecondsBefore"));
+            toolTip1.SetToolTip(btnAutoAlignAll, Strings.T("TooltipAutoAlignAllLyricsSelectedMode"));
+            toolTip2.SetToolTip(btnAutoAlignAll, Strings.T("HelpAlignAllRNCorrectsAllTimestamps"));
+            toolTip1.SetToolTip(btnAutoAlignSelected, Strings.T("TooltipAutoAlignSelectedLyrics"));
+            toolTip2.SetToolTip(btnAutoAlignSelected, Strings.T("HelpAutoAlignRNCorrectsTimestampsRubber"));
+            toolTip2.SetToolTip(lblEmptyEndThreshold, Strings.T("HelpEmptyLineEndThresholdRNEmpty"));
+            toolTip2.SetToolTip(lblNearestRange, Strings.T("HelpNearestSearchRangeRNInMilliseconds"));
+            toolTip2.SetToolTip(groupOffset, Strings.T("HelpOffsetRNGlobalLRCTimeOffset"));
+            toolTip2.SetToolTip(numOffsetMs, Strings.T("HelpOffsetRNWrittenOffsetTagMilliseconds"));
+            toolTip1.SetToolTip(btnOffsetPlus50, Strings.T("Tooltip50MsEarlier"));
+            toolTip2.SetToolTip(btnOffsetPlus50, Strings.T("Help50MsEarlierRNShowsAll"));
+            toolTip1.SetToolTip(btnOffsetPlus10, Strings.T("Tooltip10MsEarlier"));
+            toolTip2.SetToolTip(btnOffsetPlus10, Strings.T("Help10MsEarlierRNShowsAll"));
+            toolTip1.SetToolTip(btnOffsetMinus10, Strings.T("Tooltip10MsLater"));
+            toolTip2.SetToolTip(btnOffsetMinus10, Strings.T("Help10MsLaterRNShowsAll"));
+            toolTip1.SetToolTip(btnOffsetMinus50, Strings.T("Tooltip50MsLater"));
+            toolTip2.SetToolTip(btnOffsetMinus50, Strings.T("Help50MsLaterRNShowsAll"));
+            toolTip2.SetToolTip(groupPlayback, Strings.T("HelpPlaybackOptionsRNPlaybackControlsCurrent"));
+            toolTip2.SetToolTip(lblPlaybackTimeCaption, Strings.T("HelpPlaybackTimeRNShowsCurrentPlayback"));
+            toolTip1.SetToolTip(btnLyricBack, Strings.T("TooltipBack5Seconds"));
+            toolTip2.SetToolTip(btnLyricBack, Strings.T("HelpBack5SecondsRNMovesPlayback"));
+            toolTip1.SetToolTip(btnLyricPlay, Strings.T("TooltipPlayPause"));
+            toolTip2.SetToolTip(btnLyricPlay, Strings.T("HelpPlayPauseRNPausesDuringPlayback"));
+            toolTip1.SetToolTip(btnLyricForward, Strings.T("TooltipForward5Seconds"));
+            toolTip2.SetToolTip(btnLyricForward, Strings.T("HelpForward5SecondsRNMovesPlayback"));
+            toolTip2.SetToolTip(txtLyricEditor, Strings.T("HelpLyricEditorRNOneTimestampLyric"));
+            toolTip1.SetToolTip(btnSaveLyric, Strings.T("TooltipSaveCurrentFile"));
+            toolTip2.SetToolTip(btnSaveLyric, Strings.T("HelpSaveRNAppliesEditorContentsWrites"));
+            toolTip1.SetToolTip(btnExternalEditor, Strings.T("TooltipOpenCurrentFileNotepad"));
+            toolTip2.SetToolTip(btnExternalEditor, Strings.T("HelpOpenExternalEditorRNSavesUnapplied"));
+            toolTip2.SetToolTip(txtPreview, Strings.T("HelpPreviewRNTheCurrentLyricCentered"));
+            toolTip2.SetToolTip(statusStrip, Strings.T("HelpStatusBarRNShowsStatusMessages"));
+            toolTip2.SetToolTip(this, Strings.T("HelpWhatRNYouClickedBorderPart"));
+        }
         private void LoadSettings()
         {
             _settings.Load();
@@ -1066,7 +1180,7 @@ namespace LrcSyncEditor
             "SnapToleranceMs", "SpectrogramContrast",
             "SpectrogramContrastPosition",
             "SpectrogramContrastStop", "SpectrogramContrastStop2",
-            "SpectrogramScale", "SpectrogramFftSize"
+            "SpectrogramScale", "SpectrogramFftSize", "Language"
         };
 
         private void SaveSettings()
@@ -1103,7 +1217,7 @@ namespace LrcSyncEditor
                 _signatureVeEnabled = form.VeEnabled;
                 ApplySignatureSettings();
                 SaveSettings();
-                SetStatus("已儲存設定資訊。");
+                SetStatus(Strings.T("StatusSignatureInformationSaved"));
             }
         }
 
@@ -1123,11 +1237,11 @@ namespace LrcSyncEditor
             try
             {
                 System.Diagnostics.Process.Start("notepad.exe", "\"" + _lrc.FilePath + "\"");
-                SetStatus($"已透過記事本開啟 {Path.GetFileName(_lrc.FilePath)}。");
+                SetStatus(Strings.Format("StatusOpened0Notepad", Path.GetFileName(_lrc.FilePath)));
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "發生錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, Strings.T("DialogError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1176,8 +1290,31 @@ namespace LrcSyncEditor
             UpdatePreview(false);
         }
 
+        // 第一次執行提示用獨立標籤疊在預覽上方，不寫入預覽內容，不影響預覽邏輯。
+        private void ShowFirstRunHint()
+        {
+            _firstRunHint = new Label
+            {
+                Text = Strings.T("TextFirstRunPreviewHint"),
+                ForeColor = System.Drawing.Color.Gray,
+                BackColor = System.Drawing.Color.White,
+                Font = txtPreview.Font,
+                TextAlign = System.Drawing.ContentAlignment.TopCenter,
+                Padding = new Padding(0, 60, 0, 0),
+                Dock = DockStyle.Fill
+            };
+            txtPreview.Controls.Add(_firstRunHint);
+            _firstRunHint.BringToFront();
+        }
+
         private void UpdatePreview(bool force)
         {
+            if (_firstRunHint != null && txtLyricEditor.TextLength > 0)
+            {
+                txtPreview.Controls.Remove(_firstRunHint);
+                _firstRunHint.Dispose();
+                _firstRunHint = null;
+            }
             _preview.SetSource(txtLyricEditor.Lines, _playback.CurrentSeconds + (double)numOffsetMs.Value / 1000.0);
             _preview.Update(force);
         }
@@ -1193,8 +1330,8 @@ namespace LrcSyncEditor
             {
                 using (var dialog = new SaveFileDialog())
                 {
-                    dialog.Filter = "LRC 歌詞|*.lrc|所有檔案|*.*";
-                    dialog.Title = "另存新檔";
+                    dialog.Filter = Strings.T("TextLRCLyricsLrcAllFiles");
+                    dialog.Title = Strings.T("TextSaveAs");
                     dialog.DefaultExt = "lrc";
                     dialog.AddExtension = true;
                     string current = _lrc.FilePath ?? _wav?.FilePath;
@@ -1205,24 +1342,24 @@ namespace LrcSyncEditor
                     }
                     else
                     {
-                        dialog.FileName = "未命名.lrc";
+                        dialog.FileName = Strings.T("TextUntitledLrc");
                     }
                     if (dialog.ShowDialog(this) != DialogResult.OK)
                     {
-                        SetStatus("已取消。");
+                        SetStatus(Strings.T("StatusCanceled"));
                         return false;
                     }
                     string savedPath = _lrc.SaveToNewFile(dialog.FileName);
                     _sync.RefreshLyricEditorText(true);
                     SetDirty(false);
                     UpdateTitle();
-                    SetStatus($"已另存為 {Path.GetFileName(savedPath)}。");
+                    SetStatus(Strings.Format("StatusSavedAs0", Path.GetFileName(savedPath)));
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "發生錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, Strings.T("DialogError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -1232,6 +1369,22 @@ namespace LrcSyncEditor
             txtPreview.Visible = _previewEnabled;
             tableLyricEditor.ColumnStyles[2].Width = _previewEnabled ? 50f : 0f;
             if (_previewEnabled) UpdatePreview(true);
+        }
+
+        private void SetLanguage(string selection)
+        {
+            _settings.Set("Language", selection);
+            Strings.Initialize(selection);
+            ApplyLanguage();
+            UpdateTitle();
+            if (_firstRunHint != null) _firstRunHint.Text = Strings.T("TextFirstRunPreviewHint");
+            UpdateContrastLabel();
+            _playback.UpdatePlaybackButtons();
+            _menu.Create();
+            _menu.RebuildRecent(_recentItems);
+            UpdateMenuChecks();
+            SaveSettings();
+            SetStatus(Strings.T("StatusLanguageSettingApplied"));
         }
 
         private void UpdateMenuChecks()
@@ -1261,7 +1414,7 @@ namespace LrcSyncEditor
                         _versionBackup = !_versionBackup;
                         UpdateMenuChecks();
                         SaveSettings();
-                        SetStatus(_versionBackup ? "已啟用儲存版本備份。" : "已停用儲存版本備份。");
+                        SetStatus(_versionBackup ? Strings.T("StatusVersionBackupSave") : Strings.T("StatusVersionBackupSaveOff"));
                         return;
                     case NativeMenu.MenuPlay: _playback.PlayPlayback(); return;
                     case NativeMenu.MenuPause: _playback.PausePlayback(); return;
@@ -1294,8 +1447,13 @@ namespace LrcSyncEditor
                             _stemController.EnsureStemSpectrogram();
                         }
                         _stemController.SetMidLane();
-                        SetStatus(_spectrogramFollowStems ? "已設定聲譜圖為顯示分軌。" : "已設定聲譜圖永遠顯示原始音訊。");
+                        SetStatus(_spectrogramFollowStems ? Strings.T("StatusSpectrogramNowFollowsStems") : Strings.T("StatusSpectrogramNowAlwaysShowsOriginalAudio"));
                         return;
+                    case NativeMenu.MenuLanguageAuto: SetLanguage("auto"); return;
+                    case NativeMenu.MenuLanguageChinese: SetLanguage("zh"); return;
+                    case NativeMenu.MenuLanguageEnglish: SetLanguage("en"); return;
+                    case NativeMenu.MenuLanguageSimplifiedChinese: SetLanguage("zh-cn"); return;
+                    case NativeMenu.MenuLanguageJapanese: SetLanguage("ja"); return;
                     case NativeMenu.MenuWhatsThis: _whatsThis.Toggle(); return;
                     case NativeMenu.MenuAbout: ShowAbout(); return;
                     default:
@@ -1333,7 +1491,7 @@ namespace LrcSyncEditor
             string path = _recentItems[index];
             if (!File.Exists(path))
             {
-                MessageBox.Show(this, "檔案不存在，已從最近使用的項目移除:\n\n" + path, "最近使用的項目", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, Strings.T("DialogFileDoesExistWasRemovedFrom") + path, Strings.T("DialogRecentItems"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 _recentItems.RemoveAt(index);
                 _menu.RebuildRecent(_recentItems);
                 SaveSettings();
@@ -1351,7 +1509,7 @@ namespace LrcSyncEditor
 
         private void ShowAbout()
         {
-            MessageBox.Show(this, $"{AppName} {AppVersion} MDX\n動態歌詞時間碼輔助校對編輯器。使用 MDX-Net 人聲分離曲線輔助對齊。\n\nCopyright © 2027 R22\nLicensed under the GNU General Public License v3.0.\nhttps://github.com/raydenake22/LrcSyncEditor\n\n人聲模型: UVR_MDXNET_9482 (ONNX Runtime)", "關於此程式", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, Strings.Format("Dialog01MDXNALyricTimestamp", AppName, AppVersion), Strings.T("DialogAbout"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void OnFormClosing(object sender, FormClosingEventArgs e)

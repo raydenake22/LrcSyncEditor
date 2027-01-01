@@ -71,7 +71,7 @@ namespace LrcSyncEditor.UI
             {
                 if (_lyricDpiCache != CurrentDpi || _lyricLaneHeightCache <= 0)
                 {
-                    int clipTextHeight = TextRenderer.MeasureText("歌詞", _clipFont).Height;
+                    int clipTextHeight = TextRenderer.MeasureText(Strings.T("TextLyrics"), _clipFont).Height;
                     int deltaTextHeight = TextRenderer.MeasureText("+0 ms", _deltaFont).Height;
                     _lyricLaneHeightCache = clipTextHeight + deltaTextHeight + (int)Math.Round(26 * DpiScale);
                     _lyricDpiCache = CurrentDpi;
@@ -614,7 +614,7 @@ namespace LrcSyncEditor.UI
             {
                 if (Duration <= 0) // 已載入音訊但停用所有軌道時不顯示開啟提示。
                 {
-                    TextRenderer.DrawText(g, "開啟音訊檔案以顯示聲譜圖。", _clipFont, new Point(12, rect.Top + 12), Color.Gray);
+                    TextRenderer.DrawText(g, Strings.T("TextOpenAudioFileShowSpectrogram"), _clipFont, new Point(12, rect.Top + 12), Color.Gray);
                 }
                 return;
             }
@@ -645,7 +645,7 @@ namespace LrcSyncEditor.UI
                 // DrawImage 前完整驗證來源矩形落在圖磚內，不吻合時直接跳過並記錄。
                 if (dest.Width <= 0 || dest.Height <= 0 || srcLeft < 0 || srcTop < 0 || srcLeft + dest.Width > tile.Width || srcTop + dest.Height > tile.Height)
                 {
-                    Console.WriteLine($"DrawSpectrogram 跳過越界來源矩形 src=({srcLeft},{srcTop},{dest.Width},{dest.Height}) tile={tile.Width}x{tile.Height}");
+                    Console.WriteLine(Strings.Format("TextDrawSpectrogramSkippedOutRangeSourceRectangle", srcLeft, srcTop, dest.Width, dest.Height, tile.Width, tile.Height));
                     return;
                 }
                 InterpolationMode oldInterpolation = g.InterpolationMode;
@@ -947,7 +947,7 @@ namespace LrcSyncEditor.UI
                 if (rect.Width > 24)
                 {
                     int textPad = (int)Math.Round(6 * DpiScale);
-                    int clipTextHeight = TextRenderer.MeasureText(g, "歌詞", _clipFont).Height;
+                    int clipTextHeight = TextRenderer.MeasureText(g, Strings.T("TextLyrics"), _clipFont).Height;
                     var textRect = new Rectangle(rect.Left + textPad, rect.Top + (int)Math.Round(5 * DpiScale), rect.Width - textPad * 2, clipTextHeight);
                     TextRenderer.DrawText(g, clipItem.Text, _clipFont, textRect, clipItem.NeedsReview ? NeedsReviewColor : Color.White, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
                     if (clipItem.DeltaMs.HasValue)
@@ -1187,7 +1187,7 @@ namespace LrcSyncEditor.UI
             {
                 ClipTimeChanged(_dragGroup[0]);
             }
-            CursorInfoChanged?.Invoke($"正在移動 {LrcDocument.FormatTime(_dragClip.Time)}({Math.Round(delta * 1000.0):+0;-0;0} ms){(_dragGroup.Count > 1 ? $"，共 {_dragGroup.Count} 項" : string.Empty)}");
+            CursorInfoChanged?.Invoke(Strings.Format("TextMoving01000", LrcDocument.FormatTime(_dragClip.Time), Math.Round(delta * 1000.0), (_dragGroup.Count > 1 ? $"，共 {_dragGroup.Count} 項" : string.Empty)));
         }
 
         private double Snap(double time, int clipIndex)
@@ -1309,7 +1309,7 @@ namespace LrcSyncEditor.UI
         {
             if (CursorInfoChanged == null || _dragClip != null) return;
             double time = Math.Max(0.0, XToTime(x));
-            string info = "游標位置 " + LrcDocument.FormatTime(time);
+            string info = Strings.T("TextCursorPosition") + LrcDocument.FormatTime(time);
             Rectangle spec = SpecRect;
             if (y >= spec.Top && y < spec.Bottom && _lanes.Count > 0)
             {

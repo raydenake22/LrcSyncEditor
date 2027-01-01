@@ -1,3 +1,4 @@
+using LrcSyncEditor.Core;
 using System;
 using System.IO;
 using System.Threading;
@@ -42,7 +43,7 @@ namespace LrcSyncEditor
             {
                 // 記錄失敗不掩蓋原始錯誤。
             }
-            MessageBox.Show($"發生錯誤，詳細資料已寫入 LrcSyncEditor.error.log。\n\n{exception.Message}", "LrcSyncEditor", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(Strings.Format("DialogErrorOccurredDetailsWereWrittenLrcSyncEditor", exception.Message), "LrcSyncEditor", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

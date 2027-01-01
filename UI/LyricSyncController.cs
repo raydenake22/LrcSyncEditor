@@ -211,7 +211,7 @@ namespace LrcSyncEditor.UI
             {
                 IsDirty = true;
                 _host.UpdateTitle();
-                _host.SetStatus("歌詞文字已修改，按一下 [儲存] 以套用變更。");
+                _host.SetStatus(Strings.T("StatusLyricTextChangedClickSaveApply"));
             }
         }
 
@@ -312,7 +312,7 @@ namespace LrcSyncEditor.UI
             if (normalized == current)
             {
                 IsDirty = false;
-                _host.SetStatus("歌詞文字並未變更。");
+                _host.SetStatus(Strings.T("StatusLyricTextHasChanged"));
                 return true;
             }
 
@@ -336,7 +336,7 @@ namespace LrcSyncEditor.UI
             _host.OnClipSelected(selected);
             _host.Timeline.Invalidate();
             int clipsCount = _host.Document.Clips.Count;
-            _host.SetStatus(_host.Document.FilePath == null ? $"已套用 {clipsCount} 行歌詞文字並儲存。" : $"已套用 {clipsCount} 行歌詞文字，版本已備份。");
+            _host.SetStatus(_host.Document.FilePath == null ? Strings.Format("StatusApplied0LyricLinesSaved", clipsCount) : Strings.Format("StatusApplied0LyricLinesVersionBackup", clipsCount));
             return true;
         }
 
@@ -423,7 +423,7 @@ namespace LrcSyncEditor.UI
             }
             else if (Regex.IsMatch(lines[line], @"^\s*\[[A-Za-z#]+:.*\]\s*$"))
             {
-                _host.SetStatus("游標在標籤行，請先選取一行歌詞再同步。");
+                _host.SetStatus(Strings.T("StatusCaretTagLineSelectLyricLine"));
                 return;
             }
             else if (string.IsNullOrWhiteSpace(lines[line]))
@@ -479,7 +479,7 @@ namespace LrcSyncEditor.UI
                 HighlightEditorLine(nextClip.LineIndex + 1, nextClip);
             }
 
-            _host.SetStatus(clip != null ? $"選取行已同步到 {LrcDocument.FormatTime(appliedSeconds)}{snapInfo}，歌詞片段已即時更新。" : $"選取行已同步到 {LrcDocument.FormatTime(appliedSeconds)}{snapInfo}，已產生歌詞片段。");
+            _host.SetStatus(clip != null ? Strings.Format("StatusSelectedLineSynced01Lyric", LrcDocument.FormatTime(appliedSeconds), snapInfo) : Strings.Format("StatusSelectedLineSynced01Lyric2", LrcDocument.FormatTime(appliedSeconds), snapInfo));
         }
 
         public void AlignAllToMdxLine()
@@ -498,12 +498,12 @@ namespace LrcSyncEditor.UI
             if (IsDirty) ApplyLyricEditorText();
             if (_host.Document == null || _host.Document.Clips.Count == 0)
             {
-                _host.SetStatus("沒有歌詞行可對齊。");
+                _host.SetStatus(Strings.T("StatusThereLyricLinesAlign"));
                 return;
             }
             if (_host.VocalCurve == null || _host.VocalCurve.Length == 0)
             {
-                _host.SetStatus("MDX 曲線尚未就緒，請先載入音訊。");
+                _host.SetStatus(Strings.T("StatusMDXCurveReadyLoadAudioFirst"));
                 return;
             }
             HashSet<LyricClip> selected = null;
@@ -516,7 +516,7 @@ namespace LrcSyncEditor.UI
                 }
                 if (selected.Count == 0)
                 {
-                    _host.SetStatus("並未選取歌詞行，請先選取或點選要對齊的行。");
+                    _host.SetStatus(Strings.T("StatusLyricLineSelectedSelectClickLine"));
                     return;
                 }
             }
@@ -542,8 +542,8 @@ namespace LrcSyncEditor.UI
             UpdateAllLyricEditorTokens();
             RefreshLyricEditorDirtyFlag();
 
-            string actionName = selectedOnly ? "自動對齊" : "全部對齊";
-            _host.SetStatus($"已{actionName}，共 {aligned} 項，已跳過 {skipped} 項。");
+            string actionName = selectedOnly ? Strings.T("ButtonAutoAlign") : Strings.T("ButtonAlignAll");
+            _host.SetStatus(Strings.Format("Status0Done1Aligned2Skipped", actionName, aligned, skipped));
         }
 
 
@@ -551,12 +551,12 @@ namespace LrcSyncEditor.UI
         {
             if (_host.VocalCurve == null || _host.VocalCurve.Length == 0)
             {
-                snapInfo = "(MDX 曲線未就緒, 並未貼齊人聲結束)";
+                snapInfo = Strings.T("TextMDXCurveReadyDidSnapVocal");
                 return targetSeconds;
             }
             if (targetSeconds > _host.CurveReadySeconds)
             {
-                snapInfo = "(MDX 此處未就緒, 並未貼齊)";
+                snapInfo = Strings.T("TextMDXReadyHereDidSnap");
                 return targetSeconds;
             }
             double threshold = _host.EmptyEndThreshold;
@@ -564,10 +564,10 @@ namespace LrcSyncEditor.UI
             double end = CurveAligner.FindVocalEnd(_host.VocalCurve, targetSeconds, toleranceMs / 1000.0, threshold);
             if (double.IsNaN(end))
             {
-                snapInfo = $"(容許值 {toleranceMs:0}ms 內曲線不達到臨界值 {threshold:0.00}, 未貼齊)";
+                snapInfo = Strings.Format("TextCurveDoesReachThreshold00", toleranceMs, threshold);
                 return targetSeconds;
             }
-            snapInfo = $"(貼齊人聲結束, 臨界值 {threshold:0.00}, 偏移 {Math.Round((end - targetSeconds) * 1000.0):+0;-0;0} ms)";
+            snapInfo = Strings.Format("TextSnappedVocalEndThreshold00", threshold, Math.Round((end - targetSeconds) * 1000.0));
             return end;
         }
 
@@ -575,7 +575,7 @@ namespace LrcSyncEditor.UI
         {
             if (_host.VocalCurve == null || _host.VocalCurve.Length == 0 || targetSeconds > _host.CurveReadySeconds)
             {
-                snapInfo = "(MDX 此處未就緒, 等候自動貼齊)";
+                snapInfo = Strings.T("TextMDXReadyHereWaitingSnap");
                 return targetSeconds;
             }
             int mode = _host.AlignMode;
@@ -584,13 +584,13 @@ namespace LrcSyncEditor.UI
             if (mode == 2) rise = CurveAligner.FindNearestRise(_host.VocalCurve, targetSeconds, toleranceMs / 1000.0);
             else if (mode == 1) rise = CurveAligner.FindRise(_host.VocalCurve, targetSeconds, targetSeconds + _host.NearestRangeMs / 1000.0, false);
             else rise = CurveAligner.FindRise(_host.VocalCurve, targetSeconds - _host.NearestRangeMs / 1000.0, targetSeconds, true);
-            string modeName = mode == 2 ? "最接近的線" : mode == 1 ? "句後線" : "句前線";
+            string modeName = mode == 2 ? Strings.T("TextNearestLine") : mode == 1 ? Strings.T("LabelAfterLine") : Strings.T("LabelBeforeLine");
             if (double.IsNaN(rise) || Math.Abs(rise - targetSeconds) * 1000.0 > toleranceMs)
             {
-                snapInfo = $"({modeName}在容許值 {toleranceMs:0}ms 內找不到上升點, 未貼齊)";
+                snapInfo = Strings.Format("TextRiseFound0Within10", modeName, toleranceMs);
                 return targetSeconds;
             }
-            snapInfo = $"(自動貼齊{modeName}, 誤差 {Math.Round((rise - targetSeconds) * 1000.0):+0;-0;0} ms)";
+            snapInfo = Strings.Format("TextSnapped0Error100", modeName, Math.Round((rise - targetSeconds) * 1000.0));
             return rise;
         }
 
@@ -627,7 +627,7 @@ namespace LrcSyncEditor.UI
                 double snapped = pending.IsEmptyLine ? SnapToVocalEnd(pending.OriginalSeconds, out string snapInfo) : SnapToMdxRise(pending.OriginalSeconds, out snapInfo);
                 if (Math.Abs(snapped - clip.Time) < 1e-9)
                 {
-                    _host.SetStatus($"第 {pending.LineIndex + 1} 行曲線已計算 {snapInfo}");
+                    _host.SetStatus(Strings.Format("StatusLine0CurveComputed1", pending.LineIndex + 1, snapInfo));
                     continue;
                 }
                 clip.Time = _host.ClampClipTime(clip, snapped);
@@ -635,7 +635,7 @@ namespace LrcSyncEditor.UI
                 _host.SetDirty(true);
                 _host.Timeline.Invalidate();
                 UpdateAllLyricEditorTokens();
-                _host.SetStatus($"第 {pending.LineIndex + 1} 行已自動貼齊 {snapInfo}");
+                _host.SetStatus(Strings.Format("StatusLine0Snapped1", pending.LineIndex + 1, snapInfo));
             }
         }
     }

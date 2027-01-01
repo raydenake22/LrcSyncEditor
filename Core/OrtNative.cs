@@ -237,7 +237,7 @@ namespace LrcSyncEditor.Core
             DGetApi getApi = (DGetApi)Marshal.GetDelegateForFunctionPointer(getApiPointer, typeof(DGetApi));
             // 用到的成員全是 API 版本 1，請求 1 相容所有原生版本。
             IntPtr apiPointer = getApi(1);
-            if (apiPointer == IntPtr.Zero) throw new InvalidOperationException("onnxruntime.dll 不支援所需的 C API 版本。");
+            if (apiPointer == IntPtr.Zero) throw new InvalidOperationException(Strings.T("ErrorOnnxruntimeDllDoesSupportRequiredC"));
             return (OrtApi)Marshal.PtrToStructure(apiPointer, typeof(OrtApi));
         }
 
@@ -251,7 +251,7 @@ namespace LrcSyncEditor.Core
             if (status == IntPtr.Zero) return;
             string message = Marshal.PtrToStringAnsi(GetErrorMessage(status));
             ReleaseStatus(status);
-            throw new InvalidOperationException($"ONNX Runtime 錯誤: {message}");
+            throw new InvalidOperationException(Strings.Format("ErrorONNXRuntimeError0", message));
         }
     }
 }

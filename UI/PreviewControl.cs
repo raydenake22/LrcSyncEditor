@@ -21,6 +21,7 @@ namespace LrcSyncEditor.UI
             _textBox = textBox;
         }
 
+
         /// <summary>
         /// 餵入最新編輯器行與含 offset 的播放秒數。
         /// </summary>

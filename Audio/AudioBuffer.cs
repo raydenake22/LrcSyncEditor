@@ -113,12 +113,12 @@ namespace LrcSyncEditor.Audio
                 string riff = ReadFourCc(reader);
                 if (riff != "RIFF" && riff != "RIFX")
                 {
-                    throw new InvalidDataException("無法識別 RIFF 標頭，不是正確的 WAVE 音訊。");
+                    throw new InvalidDataException(Strings.T("ErrorUnrecognizedRIFFHeaderValidWAVEAudio"));
                 }
                 reader.ReadUInt32(); // RIFF 大小，不使用
                 if (ReadFourCc(reader) != "WAVE")
                 {
-                    throw new InvalidDataException("無法識別 WAVE 標頭，不是正確的 WAVE 音訊");
+                    throw new InvalidDataException(Strings.T("ErrorUnrecognizedWAVEHeaderValidWAVEAudio"));
                 }
 
                 int audioFormat = 0;
@@ -160,17 +160,17 @@ namespace LrcSyncEditor.Audio
 
                 if (data == null || channels <= 0 || sampleRate <= 0)
                 {
-                    throw new InvalidDataException("WAVE 音訊缺少 fmt 或 data 區塊。");
+                    throw new InvalidDataException(Strings.T("ErrorWAVEAudioMissingFmtDataChunk"));
                 }
                 if (audioFormat != 1 && audioFormat != 3)
                 {
-                    throw new InvalidDataException("不支援的 WAVE 編碼(format=" + audioFormat + ")，只支援 PCM 與 IEEE float。");
+                    throw new InvalidDataException(Strings.T("ErrorUnsupportedWAVEEncodingFormat") + audioFormat + Strings.T("ErrorOnlyPCMIEEEFloatSupported"));
                 }
 
                 int bytesPerSample = bitsPerSample / 8;
                 if (bytesPerSample <= 0)
                 {
-                    throw new InvalidDataException("位元深度異常: " + bitsPerSample);
+                    throw new InvalidDataException(Strings.T("ErrorInvalidBitDepth") + bitsPerSample);
                 }
                 long frames = data.Length / (bytesPerSample * channels);
 
@@ -234,7 +234,7 @@ namespace LrcSyncEditor.Audio
                         return BitConverter.ToInt32(data, (int)offset) / 2147483648f;
                 }
             }
-            throw new InvalidDataException("不支援的位元深度: " + bits);
+            throw new InvalidDataException(Strings.T("ErrorUnsupportedBitDepth") + bits);
         }
     }
 }

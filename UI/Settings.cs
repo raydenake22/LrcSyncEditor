@@ -136,8 +136,12 @@ namespace LrcSyncEditor.UI
         }
 
 
+        /// <summary>載入時 INI 檔案是否存在，不存在表示第一次執行。</summary>
+        public bool FileExisted { get; private set; }
+
         public void Load()
         {
+            FileExisted = File.Exists(_path);
             _values.Clear();
             _recentItems.Clear();
             _pairs.Clear();

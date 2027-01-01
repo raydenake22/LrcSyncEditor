@@ -1,3 +1,4 @@
+using LrcSyncEditor.Core;
 using System;
 using System.Runtime.InteropServices;
 
@@ -129,7 +130,7 @@ namespace LrcSyncEditor.Audio
             if (result != 0)
             {
                 _handle = IntPtr.Zero;
-                throw new InvalidOperationException($"無法開啟音訊輸出裝置。\n\n錯誤碼: {result}");
+                throw new InvalidOperationException(Strings.Format("ErrorCouldOpenAudioOutputDeviceN", result));
             }
         }
 
@@ -179,13 +180,13 @@ namespace LrcSyncEditor.Audio
             int result = waveOutPrepareHeader(_handle, ref _header, headerSize);
             if (result != 0)
             {
-                throw new InvalidOperationException($"waveOutPrepareHeader 失敗。\n\n錯誤碼: {result}");
+                throw new InvalidOperationException(Strings.Format("ErrorWaveOutPrepareHeaderFailedNNErrorCode0", result));
             }
             _headerPrepared = true;
             result = waveOutWrite(_handle, ref _header, headerSize);
             if (result != 0)
             {
-                throw new InvalidOperationException("waveOutWrite 失敗。\n\n錯誤碼: {result}");
+                throw new InvalidOperationException(Strings.T("ErrorWaveOutWriteFailedNNErrorCodeResult"));
             }
             IsPlaying = true;
             IsPaused = false;

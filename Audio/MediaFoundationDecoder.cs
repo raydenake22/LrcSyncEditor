@@ -1,3 +1,4 @@
+using LrcSyncEditor.Core;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -49,7 +50,7 @@ namespace LrcSyncEditor.Audio
                 int hr = MFStartup(MF_VERSION, 0);
                 if (hr < 0)
                 {
-                    throw new InvalidOperationException("Media Foundation 初始化失敗 (0x" + hr.ToString("X8") + ")。");
+                    throw new InvalidOperationException(Strings.T("ErrorMediaFoundationInitializationFailed0x") + hr.ToString("X8") + ")。");
                 }
                 _started = true;
             }
@@ -59,7 +60,7 @@ namespace LrcSyncEditor.Audio
         {
             if (hr < 0)
             {
-                throw new InvalidOperationException(step + "失敗 (0x" + hr.ToString("X8") + ")。");
+                throw new InvalidOperationException(step + Strings.T("ErrorFailed0x") + hr.ToString("X8") + ")。");
             }
         }
 
@@ -73,9 +74,9 @@ namespace LrcSyncEditor.Audio
             IMFMediaType native = null;
             try
             {
-                Check(MFCreateSourceReaderFromURL(path, null, out reader), "開啟音訊檔案");
+                Check(MFCreateSourceReaderFromURL(path, null, out reader), Strings.T("TextOpenAudioFile"));
                 reader.SetStreamSelection(AllStreams, false);
-                Check(reader.SetStreamSelection(FirstAudioStream, true), "選取音訊串流");
+                Check(reader.SetStreamSelection(FirstAudioStream, true), Strings.T("TextSelectAudioStream"));
 
                 // 先讀原生格式的通道數/取樣率: 部分解碼器 (FLAC)
                 // 設定輸出類型後實際類型不帶這些屬性，
@@ -90,7 +91,7 @@ namespace LrcSyncEditor.Audio
                     native.GetUINT32(ref rateKey0, out nativeRate);
                 }
 
-                Check(MFCreateMediaType(out partial), "建立媒體類型");
+                Check(MFCreateMediaType(out partial), Strings.T("TextCreateMediaType"));
                 Guid majorKey = MF_MT_MAJOR_TYPE;
                 Guid majorValue = MFMediaType_Audio;
                 partial.SetGUID(ref majorKey, ref majorValue);
@@ -110,9 +111,9 @@ namespace LrcSyncEditor.Audio
                 // 明確要求 16-bit 輸出，24-bit FLAC 若不指定解碼器可能輸出 24-bit packed，誤讀為 PCM16 使取樣數變 1.5 倍時長錯誤。
                 Guid bitsKey = MF_MT_AUDIO_BITS_PER_SAMPLE;
                 partial.SetUINT32(ref bitsKey, 16);
-                Check(reader.SetCurrentMediaType(FirstAudioStream, IntPtr.Zero, partial), "設定 PCM 輸出");
+                Check(reader.SetCurrentMediaType(FirstAudioStream, IntPtr.Zero, partial), Strings.T("TextSetPCMOutput"));
 
-                Check(reader.GetCurrentMediaType(FirstAudioStream, out actual), "讀取實際格式");
+                Check(reader.GetCurrentMediaType(FirstAudioStream, out actual), Strings.T("TextReadActualFormat"));
                 Guid channelsKey = MF_MT_AUDIO_NUM_CHANNELS;
                 if (actual.GetUINT32(ref channelsKey, out uint channels) < 0)
                 {
@@ -141,7 +142,7 @@ namespace LrcSyncEditor.Audio
                 }
                 if (channels == 0 || sampleRate == 0)
                 {
-                    throw new InvalidOperationException("音訊格式異常 (通道 " + channels + "，取樣率 " + sampleRate + ")。");
+                    throw new InvalidOperationException(Strings.T("ErrorInvalidAudioFormatChannels") + channels + Strings.T("ErrorSampleRate") + sampleRate + ")。");
                 }
                 Guid actualBitsKey = MF_MT_AUDIO_BITS_PER_SAMPLE;
                 actual.GetUINT32(ref actualBitsKey, out uint bitsPerSample);
@@ -171,7 +172,7 @@ namespace LrcSyncEditor.Audio
                 while (true)
                 {
                     int hr = reader.ReadSample(FirstAudioStream, 0, out uint streamIndex, out uint flags, out long timestamp, out IMFSample sample);
-                    Check(hr, "解碼");
+                    Check(hr, Strings.T("TextDecode"));
                     if ((flags & EndOfStreamFlag) != 0)
                     {
                         if (sample != null)
@@ -184,16 +185,16 @@ namespace LrcSyncEditor.Audio
                     try
                     {
                         // 直接取第一個緩衝區，ConvertToContiguousBuffer 在此解碼器回錯誤且可能留下無效指標。
-                        Check(sample.GetBufferCount(out uint bufferCount), "讀取緩衝區數");
+                        Check(sample.GetBufferCount(out uint bufferCount), Strings.T("TextReadBufferCount"));
                         if (bufferCount == 0) continue;
-                        Check(sample.GetBufferByIndex(0, out IMFMediaBuffer buffer), "取得解碼緩衝區");
+                        Check(sample.GetBufferByIndex(0, out IMFMediaBuffer buffer), Strings.T("TextGetDecodeBuffer"));
                         if (buffer == null) continue;
                         try
                         {
-                            Check(buffer.Lock(out IntPtr data, out uint maxLength, out uint currentLength), "鎖定緩衝區");
+                            Check(buffer.Lock(out IntPtr data, out uint maxLength, out uint currentLength), Strings.T("TextLockBuffer"));
                             if (data == IntPtr.Zero || currentLength > maxLength || currentLength > 67108864)
                             {
-                                throw new InvalidOperationException("解碼緩衝區異常 (長度 " + currentLength + ")。");
+                                throw new InvalidOperationException(Strings.T("ErrorInvalidDecodeBufferLength") + currentLength + ")。");
                             }
                             try
                             {
@@ -249,7 +250,7 @@ namespace LrcSyncEditor.Audio
 
                 if (interleaved.Count == 0)
                 {
-                    throw new InvalidOperationException("找不到有效的音訊資料。");
+                    throw new InvalidOperationException(Strings.T("ErrorValidAudioDataWasFound"));
                 }
                 return AudioBuffer.FromPcm16(path, (int)sampleRate, (int)channels, interleaved.ToArray());
             }

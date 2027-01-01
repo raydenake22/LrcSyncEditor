@@ -139,9 +139,9 @@ namespace LrcSyncEditor.Core
             int offset = clamped - ContrastSliderNeutralPosition;
             if (offset > 0)
             {
-                return $"聲譜對比 (+{offset})";
+                return Strings.Format("TextSpectrogramContrast0", offset);
             }
-            return $"聲譜對比 ({offset})";
+            return Strings.Format("TextSpectrogramContrast02", offset);
         }
 
         public static int ContrastSliderPositionFromPreviousStop(int previousStop)

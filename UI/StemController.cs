@@ -145,24 +145,24 @@ namespace LrcSyncEditor.UI
         {
             if (_host.Audio == null)
             {
-                _host.SetStatus("並未載入音訊，分軌不會有作用。");
+                _host.SetStatus(Strings.T("StatusAudioLoadedStemsHaveEffect"));
                 return;
             }
             bool vocal = _host.VocalEnabled;
             bool accompaniment = _host.AccompanimentEnabled;
-            _host.Timeline.OverlayText = !vocal && !accompaniment ? "啟用音軌以顯示聲譜圖。" : null;
+            _host.Timeline.OverlayText = !vocal && !accompaniment ? Strings.T("TextEnableStemShowSpectrogram") : null;
             if (vocal && accompaniment)
             {
                 SwitchPlaybackSource(_host.Audio.InterleavedPcm16, _host.Audio.SampleRate, _host.Audio.Channels);
                 SetMidLane();
-                _host.SetStatus("正在播放原始音訊。");
+                _host.SetStatus(Strings.T("StatusPlayingOriginalAudio"));
                 return;
             }
             if (!vocal && !accompaniment)
             {
                 SwitchPlaybackSource(null);
                 SetMidLane();
-                _host.SetStatus("已停用所有軌道。");
+                _host.SetStatus(Strings.T("StatusAllStemsDisabled"));
                 return;
             }
             if (_host.Stems == null)
@@ -170,11 +170,11 @@ namespace LrcSyncEditor.UI
                 SetMidLane();
                 if (_host.MdxRunning)
                 {
-                    _host.SetStatus("MDX 計算中，完成後自動切換至分軌播放。");
+                    _host.SetStatus(Strings.T("StatusMDXComputingPlaybackSwitchStemsWhen"));
                 }
                 else
                 {
-                    _host.SetStatus("分軌並未計算，正在執行 MDX 人聲分離...");
+                    _host.SetStatus(Strings.T("StatusStemsComputedYetRunningMDXVocal"));
                     _host.StartMdx();
                 }
                 return;
@@ -183,7 +183,7 @@ namespace LrcSyncEditor.UI
             ReadySamplesWritten = _host.Stems.ReadySamples;
             if (_host.FollowStems) EnsureStemSpectrogram();
             SetMidLane();
-            _host.SetStatus(vocal ? "只播放人聲。" : "只播放伴奏。");
+            _host.SetStatus(vocal ? Strings.T("StatusPlayingVocalsOnly") : Strings.T("StatusPlayingAccompanimentOnly"));
         }
 
 
@@ -351,27 +351,27 @@ namespace LrcSyncEditor.UI
         {
             if (_host.Audio == null)
             {
-                _host.SetStatus("並未載入音訊，沒有可匯出的分軌。");
+                _host.SetStatus(Strings.T("StatusAudioLoadedThereStemExport"));
                 return;
             }
             if (_host.Stems == null || _host.Stems.ReadySamples < _host.Stems.Frames)
             {
                 if (_host.MdxRunning)
                 {
-                    _host.SetStatus("MDX 計算中，完成後匯出分軌。");
+                    _host.SetStatus(Strings.T("StatusMDXComputingStemExportedWhenDone"));
                 }
                 else
                 {
-                    _host.SetStatus("分軌並未計算，正在執行 MDX 人聲分離...");
+                    _host.SetStatus(Strings.T("StatusStemsComputedYetRunningMDXVocal"));
                     _host.StartMdx();
                 }
                 return;
             }
-            string baseName = _host.Audio.FilePath != null ? Path.GetFileNameWithoutExtension(_host.Audio.FilePath) : "未命名";
+            string baseName = _host.Audio.FilePath != null ? Path.GetFileNameWithoutExtension(_host.Audio.FilePath) : Strings.T("TextUntitled");
             using (var dialog = new SaveFileDialog())
             {
-                dialog.Filter = "WAVE 音訊|*.wav";
-                dialog.Title = vocal ? "匯出人聲" : "匯出伴奏";
+                dialog.Filter = Strings.T("TextWAVEAudioWav");
+                dialog.Title = vocal ? Strings.T("TextExportVocals") : Strings.T("TextExportAccompaniment");
                 dialog.FileName = baseName + (vocal ? "_vocal.wav" : "_instrumental.wav");
                 if (_host.Audio.FilePath != null)
                 {
@@ -381,11 +381,11 @@ namespace LrcSyncEditor.UI
                 try
                 {
                     WriteWavPcm16(dialog.FileName, vocal);
-                    _host.SetStatus($"已匯出{(vocal ? "人聲" : "伴奏")}: {Path.GetFileName(dialog.FileName)}");
+                    _host.SetStatus(Strings.Format("StatusExported01", Strings.T(vocal ? "LabelVocals" : "LabelAccompaniment"), Path.GetFileName(dialog.FileName)));
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(_host.Owner, ex.Message, "發生錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(_host.Owner, ex.Message, Strings.T("DialogError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

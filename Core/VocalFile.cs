@@ -175,11 +175,11 @@ namespace LrcSyncEditor.Core
                         File.Delete(vocalPath);
                     }
                     File.Move(tempPath, vocalPath);
-                    reportStatus?.Invoke($"人聲分軌已存到 {Path.GetFileName(vocalPath)}。");
+                    reportStatus?.Invoke(Strings.Format("StatusVocalStemSaved0", Path.GetFileName(vocalPath)));
                 }
                 catch (Exception ex)
                 {
-                    reportStatus?.Invoke("儲存 .vocal 檔案時發生錯誤: " + ex.Message);
+                    reportStatus?.Invoke(Strings.T("StatusErrorSavingVocalFile") + ex.Message);
                 }
             });
         }
