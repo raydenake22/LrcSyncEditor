@@ -265,11 +265,6 @@ namespace LrcSyncEditor
             btnTransportStop.Click += (sender, e) => { _playback.StopPlayback(); _playback.SeekTo(0.0); };
             btnTransportNext.Click += (sender, e) => _playback.SeekToNeighborClip(true);
             var transportToolTip = new ToolTip();
-            transportToolTip.SetToolTip(btnTransportPrev, "上一行歌詞");
-            transportToolTip.SetToolTip(btnTransportPlay, "播放");
-            transportToolTip.SetToolTip(btnTransportPause, "暫停");
-            transportToolTip.SetToolTip(btnTransportStop, "停止");
-            transportToolTip.SetToolTip(btnTransportNext, "下一行歌詞");
             txtLyricEditor.TextChanged += _sync.OnLyricEditorTextChanged;
             txtLyricEditor.TextChanged += delegate
             {
@@ -1356,7 +1351,7 @@ namespace LrcSyncEditor
 
         private void ShowAbout()
         {
-            MessageBox.Show(this, $"{AppName} {AppVersion} MDX\n\n動態歌詞時間碼輔助校對編輯器。使用 MDX-Net 人聲分離曲線輔助對齊。\n\n人聲模型: UVR_MDXNET_9482 (ONNX Runtime)", "關於此程式", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, $"{AppName} {AppVersion} MDX\n動態歌詞時間碼輔助校對編輯器。使用 MDX-Net 人聲分離曲線輔助對齊。\n\nCopyright © 2027 R22\nLicensed under the GNU General Public License v3.0.\nhttps://github.com/raydenake22/LrcSyncEditor\n\n人聲模型: UVR_MDXNET_9482 (ONNX Runtime)", "關於此程式", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void OnFormClosing(object sender, FormClosingEventArgs e)

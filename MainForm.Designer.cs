@@ -1,4 +1,4 @@
-namespace LrcSyncEditor
+﻿namespace LrcSyncEditor
 {
     partial class MainForm
     {
@@ -55,7 +55,7 @@ namespace LrcSyncEditor
         private System.Windows.Forms.Button btnLyricPlay;
         private System.Windows.Forms.Button btnLyricForward;
         private System.Windows.Forms.TextBox txtLyricEditor;
-        private System.Windows.Forms.Panel panelLyricButtons;
+        private System.Windows.Forms.FlowLayoutPanel panelLyricButtons;
         private System.Windows.Forms.Button btnExternalEditor;
         private System.Windows.Forms.Button btnSaveLyric;
         private System.Windows.Forms.StatusStrip statusStrip;
@@ -125,9 +125,9 @@ namespace LrcSyncEditor
             this.btnLyricPlay = new System.Windows.Forms.Button();
             this.btnLyricForward = new System.Windows.Forms.Button();
             this.txtLyricEditor = new System.Windows.Forms.TextBox();
-            this.panelLyricButtons = new System.Windows.Forms.Panel();
-            this.btnExternalEditor = new System.Windows.Forms.Button();
+            this.panelLyricButtons = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSaveLyric = new System.Windows.Forms.Button();
+            this.btnExternalEditor = new System.Windows.Forms.Button();
             this.txtPreview = new System.Windows.Forms.RichTextBox();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.lblStatus = new System.Windows.Forms.ToolStripStatusLabel();
@@ -164,14 +164,14 @@ namespace LrcSyncEditor
             this.rootLayout.Controls.Add(this.statusStrip, 0, 3);
             this.rootLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rootLayout.Location = new System.Drawing.Point(0, 0);
-            this.rootLayout.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.rootLayout.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.rootLayout.Name = "rootLayout";
             this.rootLayout.RowCount = 4;
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 0F));
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.rootLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.rootLayout.Size = new System.Drawing.Size(2374, 1529);
+            this.rootLayout.Size = new System.Drawing.Size(2528, 1642);
             this.rootLayout.TabIndex = 0;
             // 
             // panelInspector
@@ -206,22 +206,22 @@ namespace LrcSyncEditor
             this.panelInspector.Controls.Add(this.lblSpectrogramContrast, 12, 0);
             this.panelInspector.Controls.Add(this.trkSpectrogramContrast, 13, 0);
             this.panelInspector.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelInspector.Location = new System.Drawing.Point(6, 5);
-            this.panelInspector.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.panelInspector.Location = new System.Drawing.Point(6, 4);
+            this.panelInspector.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.panelInspector.Name = "panelInspector";
             this.panelInspector.RowCount = 1;
             this.panelInspector.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.panelInspector.Size = new System.Drawing.Size(2362, 50);
+            this.panelInspector.Size = new System.Drawing.Size(2516, 52);
             this.panelInspector.TabIndex = 1;
             this.toolTip2.SetToolTip(this.panelInspector, "播放與顯示工具列\r\n傳輸控制與顯示切換區。包含上一行、播放、暫停、停止、下一行、人聲與伴奏分軌、MDX 曲線、句前線、句後線、磁石與聲譜對比。");
             // 
             // btnTransportPrev
             // 
             this.btnTransportPrev.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnTransportPrev.Location = new System.Drawing.Point(0, 5);
+            this.btnTransportPrev.Location = new System.Drawing.Point(0, 4);
             this.btnTransportPrev.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.btnTransportPrev.Name = "btnTransportPrev";
-            this.btnTransportPrev.Size = new System.Drawing.Size(49, 39);
+            this.btnTransportPrev.Size = new System.Drawing.Size(48, 44);
             this.btnTransportPrev.TabIndex = 10;
             this.btnTransportPrev.TabStop = false;
             this.toolTip1.SetToolTip(this.btnTransportPrev, "移至上一行歌詞");
@@ -231,10 +231,10 @@ namespace LrcSyncEditor
             // btnTransportPlay
             // 
             this.btnTransportPlay.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnTransportPlay.Location = new System.Drawing.Point(51, 5);
+            this.btnTransportPlay.Location = new System.Drawing.Point(50, 4);
             this.btnTransportPlay.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.btnTransportPlay.Name = "btnTransportPlay";
-            this.btnTransportPlay.Size = new System.Drawing.Size(49, 39);
+            this.btnTransportPlay.Size = new System.Drawing.Size(48, 44);
             this.btnTransportPlay.TabIndex = 11;
             this.btnTransportPlay.TabStop = false;
             this.toolTip1.SetToolTip(this.btnTransportPlay, "播放");
@@ -244,10 +244,10 @@ namespace LrcSyncEditor
             // btnTransportPause
             // 
             this.btnTransportPause.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnTransportPause.Location = new System.Drawing.Point(102, 5);
+            this.btnTransportPause.Location = new System.Drawing.Point(100, 4);
             this.btnTransportPause.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.btnTransportPause.Name = "btnTransportPause";
-            this.btnTransportPause.Size = new System.Drawing.Size(49, 39);
+            this.btnTransportPause.Size = new System.Drawing.Size(48, 44);
             this.btnTransportPause.TabIndex = 12;
             this.btnTransportPause.TabStop = false;
             this.toolTip1.SetToolTip(this.btnTransportPause, "暫停");
@@ -257,10 +257,10 @@ namespace LrcSyncEditor
             // btnTransportStop
             // 
             this.btnTransportStop.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnTransportStop.Location = new System.Drawing.Point(153, 5);
+            this.btnTransportStop.Location = new System.Drawing.Point(150, 4);
             this.btnTransportStop.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.btnTransportStop.Name = "btnTransportStop";
-            this.btnTransportStop.Size = new System.Drawing.Size(49, 39);
+            this.btnTransportStop.Size = new System.Drawing.Size(48, 44);
             this.btnTransportStop.TabIndex = 13;
             this.btnTransportStop.TabStop = false;
             this.toolTip1.SetToolTip(this.btnTransportStop, "停止");
@@ -270,10 +270,10 @@ namespace LrcSyncEditor
             // btnTransportNext
             // 
             this.btnTransportNext.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnTransportNext.Location = new System.Drawing.Point(204, 5);
+            this.btnTransportNext.Location = new System.Drawing.Point(200, 4);
             this.btnTransportNext.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
             this.btnTransportNext.Name = "btnTransportNext";
-            this.btnTransportNext.Size = new System.Drawing.Size(49, 39);
+            this.btnTransportNext.Size = new System.Drawing.Size(48, 44);
             this.btnTransportNext.TabIndex = 14;
             this.btnTransportNext.TabStop = false;
             this.toolTip1.SetToolTip(this.btnTransportNext, "移至下一行歌詞");
@@ -283,10 +283,10 @@ namespace LrcSyncEditor
             // panelSpacer
             // 
             this.panelSpacer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelSpacer.Location = new System.Drawing.Point(437, 0);
+            this.panelSpacer.Location = new System.Drawing.Point(414, 0);
             this.panelSpacer.Margin = new System.Windows.Forms.Padding(0);
             this.panelSpacer.Name = "panelSpacer";
-            this.panelSpacer.Size = new System.Drawing.Size(950, 50);
+            this.panelSpacer.Size = new System.Drawing.Size(1169, 52);
             this.panelSpacer.TabIndex = 1;
             this.toolTip2.SetToolTip(this.panelSpacer, "空白位置\r\n這個是用來佔位的，您可以不用理會他。");
             // 
@@ -294,11 +294,13 @@ namespace LrcSyncEditor
             // 
             this.chkVocal.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkVocal.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkVocal.AutoSize = true;
             this.chkVocal.Checked = true;
             this.chkVocal.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkVocal.Location = new System.Drawing.Point(258, 5);
+            this.chkVocal.Location = new System.Drawing.Point(254, 5);
+            this.chkVocal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkVocal.Name = "chkVocal";
-            this.chkVocal.Size = new System.Drawing.Size(85, 39);
+            this.chkVocal.Size = new System.Drawing.Size(74, 42);
             this.chkVocal.TabIndex = 11;
             this.chkVocal.Text = "人聲";
             this.chkVocal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -310,11 +312,13 @@ namespace LrcSyncEditor
             // 
             this.chkAccompaniment.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkAccompaniment.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkAccompaniment.AutoSize = true;
             this.chkAccompaniment.Checked = true;
             this.chkAccompaniment.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkAccompaniment.Location = new System.Drawing.Point(349, 5);
+            this.chkAccompaniment.Location = new System.Drawing.Point(336, 5);
+            this.chkAccompaniment.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkAccompaniment.Name = "chkAccompaniment";
-            this.chkAccompaniment.Size = new System.Drawing.Size(85, 39);
+            this.chkAccompaniment.Size = new System.Drawing.Size(74, 42);
             this.chkAccompaniment.TabIndex = 12;
             this.chkAccompaniment.Text = "伴奏";
             this.chkAccompaniment.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -326,11 +330,13 @@ namespace LrcSyncEditor
             // 
             this.chkCurve.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkCurve.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkCurve.AutoSize = true;
             this.chkCurve.Checked = true;
             this.chkCurve.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkCurve.Location = new System.Drawing.Point(1390, 5);
+            this.chkCurve.Location = new System.Drawing.Point(1587, 5);
+            this.chkCurve.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkCurve.Name = "chkCurve";
-            this.chkCurve.Size = new System.Drawing.Size(150, 39);
+            this.chkCurve.Size = new System.Drawing.Size(133, 42);
             this.chkCurve.TabIndex = 13;
             this.chkCurve.Text = "MDX 曲線";
             this.chkCurve.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -342,11 +348,13 @@ namespace LrcSyncEditor
             // 
             this.chkRiseBefore.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkRiseBefore.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkRiseBefore.AutoSize = true;
             this.chkRiseBefore.Checked = true;
             this.chkRiseBefore.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkRiseBefore.Location = new System.Drawing.Point(1546, 5);
+            this.chkRiseBefore.Location = new System.Drawing.Point(1728, 5);
+            this.chkRiseBefore.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkRiseBefore.Name = "chkRiseBefore";
-            this.chkRiseBefore.Size = new System.Drawing.Size(110, 39);
+            this.chkRiseBefore.Size = new System.Drawing.Size(99, 42);
             this.chkRiseBefore.TabIndex = 14;
             this.chkRiseBefore.Text = "句前線";
             this.chkRiseBefore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -358,11 +366,13 @@ namespace LrcSyncEditor
             // 
             this.chkRiseAfter.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkRiseAfter.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkRiseAfter.AutoSize = true;
             this.chkRiseAfter.Checked = true;
             this.chkRiseAfter.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkRiseAfter.Location = new System.Drawing.Point(1662, 5);
+            this.chkRiseAfter.Location = new System.Drawing.Point(1835, 5);
+            this.chkRiseAfter.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkRiseAfter.Name = "chkRiseAfter";
-            this.chkRiseAfter.Size = new System.Drawing.Size(110, 39);
+            this.chkRiseAfter.Size = new System.Drawing.Size(99, 42);
             this.chkRiseAfter.TabIndex = 15;
             this.chkRiseAfter.Text = "句後線";
             this.chkRiseAfter.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -374,11 +384,13 @@ namespace LrcSyncEditor
             // 
             this.chkMagnet.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.chkMagnet.Appearance = System.Windows.Forms.Appearance.Button;
+            this.chkMagnet.AutoSize = true;
             this.chkMagnet.Checked = true;
             this.chkMagnet.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkMagnet.Location = new System.Drawing.Point(1778, 5);
+            this.chkMagnet.Location = new System.Drawing.Point(1942, 5);
+            this.chkMagnet.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkMagnet.Name = "chkMagnet";
-            this.chkMagnet.Size = new System.Drawing.Size(85, 39);
+            this.chkMagnet.Size = new System.Drawing.Size(74, 42);
             this.chkMagnet.TabIndex = 10;
             this.chkMagnet.Text = "磁石";
             this.chkMagnet.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -390,7 +402,7 @@ namespace LrcSyncEditor
             // 
             this.lblSpectrogramContrast.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblSpectrogramContrast.AutoSize = true;
-            this.lblSpectrogramContrast.Location = new System.Drawing.Point(1872, 9);
+            this.lblSpectrogramContrast.Location = new System.Drawing.Point(2026, 10);
             this.lblSpectrogramContrast.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblSpectrogramContrast.Name = "lblSpectrogramContrast";
             this.lblSpectrogramContrast.Size = new System.Drawing.Size(164, 32);
@@ -403,12 +415,12 @@ namespace LrcSyncEditor
             // 
             this.trkSpectrogramContrast.Dock = System.Windows.Forms.DockStyle.Fill;
             this.trkSpectrogramContrast.LargeChange = 1;
-            this.trkSpectrogramContrast.Location = new System.Drawing.Point(2048, 0);
+            this.trkSpectrogramContrast.Location = new System.Drawing.Point(2202, 0);
             this.trkSpectrogramContrast.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.trkSpectrogramContrast.Maximum = 8;
             this.trkSpectrogramContrast.MinimumSize = new System.Drawing.Size(160, 44);
             this.trkSpectrogramContrast.Name = "trkSpectrogramContrast";
-            this.trkSpectrogramContrast.Size = new System.Drawing.Size(308, 50);
+            this.trkSpectrogramContrast.Size = new System.Drawing.Size(308, 52);
             this.trkSpectrogramContrast.TabIndex = 3;
             this.trkSpectrogramContrast.Value = 3;
             // 
@@ -416,8 +428,8 @@ namespace LrcSyncEditor
             // 
             this.splitMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitMain.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
-            this.splitMain.Location = new System.Drawing.Point(6, 65);
-            this.splitMain.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.splitMain.Location = new System.Drawing.Point(6, 64);
+            this.splitMain.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.splitMain.Name = "splitMain";
             this.splitMain.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -430,8 +442,8 @@ namespace LrcSyncEditor
             // 
             this.splitMain.Panel2.Controls.Add(this.tableLyricEditor);
             this.splitMain.Panel2MinSize = 200;
-            this.splitMain.Size = new System.Drawing.Size(2362, 1417);
-            this.splitMain.SplitterDistance = 602;
+            this.splitMain.Size = new System.Drawing.Size(2516, 1532);
+            this.splitMain.SplitterDistance = 1126;
             this.splitMain.SplitterWidth = 10;
             this.splitMain.TabIndex = 2;
             // 
@@ -443,37 +455,37 @@ namespace LrcSyncEditor
             this.tableUpper.Controls.Add(this.hScrollBar, 0, 1);
             this.tableUpper.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableUpper.Location = new System.Drawing.Point(0, 0);
-            this.tableUpper.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.tableUpper.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.tableUpper.Name = "tableUpper";
             this.tableUpper.RowCount = 2;
             this.tableUpper.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableUpper.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableUpper.Size = new System.Drawing.Size(2362, 602);
+            this.tableUpper.Size = new System.Drawing.Size(2516, 1126);
             this.tableUpper.TabIndex = 0;
             // 
             // panelTimelineHost
             // 
             this.panelTimelineHost.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelTimelineHost.Location = new System.Drawing.Point(6, 5);
-            this.panelTimelineHost.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.panelTimelineHost.Location = new System.Drawing.Point(6, 4);
+            this.panelTimelineHost.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.panelTimelineHost.Name = "panelTimelineHost";
-            this.panelTimelineHost.Size = new System.Drawing.Size(2350, 558);
+            this.panelTimelineHost.Size = new System.Drawing.Size(2504, 1101);
             this.panelTimelineHost.TabIndex = 0;
             this.toolTip2.SetToolTip(this.panelTimelineHost, "時間軸\r\n點選歌詞片段可同步選取編輯行。拖動片段時修改時間碼，點選或拖動聲譜圖區域可移動播放游標並試聽。");
             // 
             // hScrollBar
             // 
             this.hScrollBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.hScrollBar.Location = new System.Drawing.Point(0, 568);
+            this.hScrollBar.Location = new System.Drawing.Point(0, 1109);
             this.hScrollBar.Name = "hScrollBar";
-            this.hScrollBar.Size = new System.Drawing.Size(2362, 34);
+            this.hScrollBar.Size = new System.Drawing.Size(2516, 17);
             this.hScrollBar.TabIndex = 1;
             this.toolTip2.SetToolTip(this.hScrollBar, "水平捲軸\r\n檢視音訊的其他位置，不變更播放游標，歌詞時間碼或縮放比例。");
             // 
             // tableLyricEditor
             // 
             this.tableLyricEditor.ColumnCount = 3;
-            this.tableLyricEditor.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 669F));
+            this.tableLyricEditor.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 720F));
             this.tableLyricEditor.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLyricEditor.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLyricEditor.Controls.Add(this.panelLyricOptions, 0, 0);
@@ -482,13 +494,13 @@ namespace LrcSyncEditor
             this.tableLyricEditor.Controls.Add(this.txtPreview, 2, 0);
             this.tableLyricEditor.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLyricEditor.Location = new System.Drawing.Point(0, 0);
-            this.tableLyricEditor.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.tableLyricEditor.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.tableLyricEditor.Name = "tableLyricEditor";
-            this.tableLyricEditor.Padding = new System.Windows.Forms.Padding(15, 13, 15, 13);
+            this.tableLyricEditor.Padding = new System.Windows.Forms.Padding(16, 12, 16, 12);
             this.tableLyricEditor.RowCount = 2;
             this.tableLyricEditor.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLyricEditor.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 83F));
-            this.tableLyricEditor.Size = new System.Drawing.Size(2362, 805);
+            this.tableLyricEditor.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 84F));
+            this.tableLyricEditor.Size = new System.Drawing.Size(2516, 396);
             this.tableLyricEditor.TabIndex = 0;
             // 
             // panelLyricOptions
@@ -497,10 +509,10 @@ namespace LrcSyncEditor
             this.panelLyricOptions.Controls.Add(this.groupOffset);
             this.panelLyricOptions.Controls.Add(this.groupPlayback);
             this.panelLyricOptions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelLyricOptions.Location = new System.Drawing.Point(21, 18);
-            this.panelLyricOptions.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.panelLyricOptions.Location = new System.Drawing.Point(22, 16);
+            this.panelLyricOptions.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.panelLyricOptions.Name = "panelLyricOptions";
-            this.panelLyricOptions.Size = new System.Drawing.Size(657, 686);
+            this.panelLyricOptions.Size = new System.Drawing.Size(708, 280);
             this.panelLyricOptions.TabIndex = 0;
             // 
             // groupSync
@@ -522,10 +534,10 @@ namespace LrcSyncEditor
             this.groupSync.Controls.Add(this.numNearestRange);
             this.groupSync.Controls.Add(this.lblNearestRangeUnit);
             this.groupSync.Location = new System.Drawing.Point(0, 0);
-            this.groupSync.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.groupSync.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.groupSync.Name = "groupSync";
-            this.groupSync.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.groupSync.Size = new System.Drawing.Size(643, 345);
+            this.groupSync.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            this.groupSync.Size = new System.Drawing.Size(696, 344);
             this.groupSync.TabIndex = 0;
             this.groupSync.TabStop = false;
             this.groupSync.Text = "同步選項";
@@ -535,10 +547,10 @@ namespace LrcSyncEditor
             // 
             this.btnSyncSelected.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSyncSelected.Location = new System.Drawing.Point(30, 45);
-            this.btnSyncSelected.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnSyncSelected.Location = new System.Drawing.Point(30, 44);
+            this.btnSyncSelected.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnSyncSelected.Name = "btnSyncSelected";
-            this.btnSyncSelected.Size = new System.Drawing.Size(443, 52);
+            this.btnSyncSelected.Size = new System.Drawing.Size(440, 52);
             this.btnSyncSelected.TabIndex = 0;
             this.btnSyncSelected.Text = "同步選取行(&S)";
             this.toolTip1.SetToolTip(this.btnSyncSelected, "同步已選取的歌詞到目前播放時間");
@@ -549,7 +561,7 @@ namespace LrcSyncEditor
             // 
             this.chkAutoSnap.AutoSize = true;
             this.chkAutoSnap.Location = new System.Drawing.Point(30, 118);
-            this.chkAutoSnap.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.chkAutoSnap.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.chkAutoSnap.Name = "chkAutoSnap";
             this.chkAutoSnap.Size = new System.Drawing.Size(225, 36);
             this.chkAutoSnap.TabIndex = 1;
@@ -562,7 +574,7 @@ namespace LrcSyncEditor
             // 
             this.radAlignBefore.AutoSize = true;
             this.radAlignBefore.Location = new System.Drawing.Point(30, 292);
-            this.radAlignBefore.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.radAlignBefore.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.radAlignBefore.Name = "radAlignBefore";
             this.radAlignBefore.Size = new System.Drawing.Size(170, 36);
             this.radAlignBefore.TabIndex = 7;
@@ -574,8 +586,8 @@ namespace LrcSyncEditor
             // radAlignAfter
             // 
             this.radAlignAfter.AutoSize = true;
-            this.radAlignAfter.Location = new System.Drawing.Point(210, 292);
-            this.radAlignAfter.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.radAlignAfter.Location = new System.Drawing.Point(240, 292);
+            this.radAlignAfter.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.radAlignAfter.Name = "radAlignAfter";
             this.radAlignAfter.Size = new System.Drawing.Size(170, 36);
             this.radAlignAfter.TabIndex = 8;
@@ -588,8 +600,8 @@ namespace LrcSyncEditor
             // 
             this.radAlignNearest.AutoSize = true;
             this.radAlignNearest.Checked = true;
-            this.radAlignNearest.Location = new System.Drawing.Point(390, 292);
-            this.radAlignNearest.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.radAlignNearest.Location = new System.Drawing.Point(446, 292);
+            this.radAlignNearest.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.radAlignNearest.Name = "radAlignNearest";
             this.radAlignNearest.Size = new System.Drawing.Size(220, 36);
             this.radAlignNearest.TabIndex = 9;
@@ -607,7 +619,7 @@ namespace LrcSyncEditor
             0,
             0});
             this.numSnapTolerance.Location = new System.Drawing.Point(278, 116);
-            this.numSnapTolerance.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.numSnapTolerance.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.numSnapTolerance.Maximum = new decimal(new int[] {
             2000,
             0,
@@ -638,10 +650,10 @@ namespace LrcSyncEditor
             // 
             this.btnAutoAlignAll.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAutoAlignAll.Location = new System.Drawing.Point(485, 112);
-            this.btnAutoAlignAll.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnAutoAlignAll.Location = new System.Drawing.Point(484, 112);
+            this.btnAutoAlignAll.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnAutoAlignAll.Name = "btnAutoAlignAll";
-            this.btnAutoAlignAll.Size = new System.Drawing.Size(128, 48);
+            this.btnAutoAlignAll.Size = new System.Drawing.Size(194, 52);
             this.btnAutoAlignAll.TabIndex = 4;
             this.btnAutoAlignAll.Text = "全部對齊";
             this.toolTip1.SetToolTip(this.btnAutoAlignAll, "以選取的模式自動對齊所有歌詞");
@@ -652,10 +664,10 @@ namespace LrcSyncEditor
             // 
             this.btnAutoAlignSelected.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAutoAlignSelected.Location = new System.Drawing.Point(485, 47);
-            this.btnAutoAlignSelected.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnAutoAlignSelected.Location = new System.Drawing.Point(484, 44);
+            this.btnAutoAlignSelected.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnAutoAlignSelected.Name = "btnAutoAlignSelected";
-            this.btnAutoAlignSelected.Size = new System.Drawing.Size(128, 48);
+            this.btnAutoAlignSelected.Size = new System.Drawing.Size(194, 52);
             this.btnAutoAlignSelected.TabIndex = 10;
             this.btnAutoAlignSelected.Text = "自動對齊";
             this.toolTip1.SetToolTip(this.btnAutoAlignSelected, "自動對齊目前選取的歌詞");
@@ -682,7 +694,7 @@ namespace LrcSyncEditor
             0,
             131072});
             this.numEmptyEndThreshold.Location = new System.Drawing.Point(278, 176);
-            this.numEmptyEndThreshold.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.numEmptyEndThreshold.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.numEmptyEndThreshold.Maximum = new decimal(new int[] {
             95,
             0,
@@ -722,7 +734,7 @@ namespace LrcSyncEditor
             0,
             0});
             this.numNearestRange.Location = new System.Drawing.Point(278, 236);
-            this.numNearestRange.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.numNearestRange.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.numNearestRange.Maximum = new decimal(new int[] {
             2000,
             0,
@@ -764,10 +776,10 @@ namespace LrcSyncEditor
             this.groupOffset.Controls.Add(this.btnOffsetMinus10);
             this.groupOffset.Controls.Add(this.btnOffsetMinus50);
             this.groupOffset.Location = new System.Drawing.Point(0, 364);
-            this.groupOffset.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.groupOffset.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.groupOffset.Name = "groupOffset";
-            this.groupOffset.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.groupOffset.Size = new System.Drawing.Size(643, 111);
+            this.groupOffset.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            this.groupOffset.Size = new System.Drawing.Size(696, 112);
             this.groupOffset.TabIndex = 1;
             this.groupOffset.TabStop = false;
             this.groupOffset.Text = "位移";
@@ -780,8 +792,8 @@ namespace LrcSyncEditor
             0,
             0,
             0});
-            this.numOffsetMs.Location = new System.Drawing.Point(30, 45);
-            this.numOffsetMs.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.numOffsetMs.Location = new System.Drawing.Point(30, 44);
+            this.numOffsetMs.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.numOffsetMs.Maximum = new decimal(new int[] {
             2000,
             0,
@@ -811,9 +823,9 @@ namespace LrcSyncEditor
             // btnOffsetPlus50
             // 
             this.btnOffsetPlus50.Location = new System.Drawing.Point(530, 44);
-            this.btnOffsetPlus50.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnOffsetPlus50.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnOffsetPlus50.Name = "btnOffsetPlus50";
-            this.btnOffsetPlus50.Size = new System.Drawing.Size(85, 39);
+            this.btnOffsetPlus50.Size = new System.Drawing.Size(84, 46);
             this.btnOffsetPlus50.TabIndex = 2;
             this.btnOffsetPlus50.Text = "+50";
             this.toolTip1.SetToolTip(this.btnOffsetPlus50, "提前 50ms");
@@ -823,9 +835,9 @@ namespace LrcSyncEditor
             // btnOffsetPlus10
             // 
             this.btnOffsetPlus10.Location = new System.Drawing.Point(434, 44);
-            this.btnOffsetPlus10.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnOffsetPlus10.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnOffsetPlus10.Name = "btnOffsetPlus10";
-            this.btnOffsetPlus10.Size = new System.Drawing.Size(85, 39);
+            this.btnOffsetPlus10.Size = new System.Drawing.Size(84, 46);
             this.btnOffsetPlus10.TabIndex = 2;
             this.btnOffsetPlus10.Text = "+10";
             this.toolTip1.SetToolTip(this.btnOffsetPlus10, "提前 10ms");
@@ -835,9 +847,9 @@ namespace LrcSyncEditor
             // btnOffsetMinus10
             // 
             this.btnOffsetMinus10.Location = new System.Drawing.Point(338, 44);
-            this.btnOffsetMinus10.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnOffsetMinus10.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnOffsetMinus10.Name = "btnOffsetMinus10";
-            this.btnOffsetMinus10.Size = new System.Drawing.Size(85, 39);
+            this.btnOffsetMinus10.Size = new System.Drawing.Size(84, 46);
             this.btnOffsetMinus10.TabIndex = 2;
             this.btnOffsetMinus10.Text = "-10";
             this.toolTip1.SetToolTip(this.btnOffsetMinus10, "延後 10ms");
@@ -847,9 +859,9 @@ namespace LrcSyncEditor
             // btnOffsetMinus50
             // 
             this.btnOffsetMinus50.Location = new System.Drawing.Point(242, 44);
-            this.btnOffsetMinus50.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnOffsetMinus50.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnOffsetMinus50.Name = "btnOffsetMinus50";
-            this.btnOffsetMinus50.Size = new System.Drawing.Size(85, 39);
+            this.btnOffsetMinus50.Size = new System.Drawing.Size(84, 46);
             this.btnOffsetMinus50.TabIndex = 2;
             this.btnOffsetMinus50.Text = "-50";
             this.toolTip1.SetToolTip(this.btnOffsetMinus50, "延後 50ms");
@@ -866,10 +878,10 @@ namespace LrcSyncEditor
             this.groupPlayback.Controls.Add(this.btnLyricPlay);
             this.groupPlayback.Controls.Add(this.btnLyricForward);
             this.groupPlayback.Location = new System.Drawing.Point(0, 494);
-            this.groupPlayback.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.groupPlayback.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.groupPlayback.Name = "groupPlayback";
-            this.groupPlayback.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.groupPlayback.Size = new System.Drawing.Size(643, 205);
+            this.groupPlayback.Padding = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            this.groupPlayback.Size = new System.Drawing.Size(696, 204);
             this.groupPlayback.TabIndex = 1;
             this.groupPlayback.TabStop = false;
             this.groupPlayback.Text = "播放選項";
@@ -899,7 +911,7 @@ namespace LrcSyncEditor
             // btnLyricBack
             // 
             this.btnLyricBack.Location = new System.Drawing.Point(30, 102);
-            this.btnLyricBack.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnLyricBack.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnLyricBack.Name = "btnLyricBack";
             this.btnLyricBack.Size = new System.Drawing.Size(120, 52);
             this.btnLyricBack.TabIndex = 0;
@@ -911,7 +923,7 @@ namespace LrcSyncEditor
             // btnLyricPlay
             // 
             this.btnLyricPlay.Location = new System.Drawing.Point(172, 102);
-            this.btnLyricPlay.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnLyricPlay.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnLyricPlay.Name = "btnLyricPlay";
             this.btnLyricPlay.Size = new System.Drawing.Size(172, 52);
             this.btnLyricPlay.TabIndex = 1;
@@ -923,7 +935,7 @@ namespace LrcSyncEditor
             // btnLyricForward
             // 
             this.btnLyricForward.Location = new System.Drawing.Point(366, 102);
-            this.btnLyricForward.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnLyricForward.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
             this.btnLyricForward.Name = "btnLyricForward";
             this.btnLyricForward.Size = new System.Drawing.Size(120, 52);
             this.btnLyricForward.TabIndex = 2;
@@ -938,45 +950,33 @@ namespace LrcSyncEditor
             this.txtLyricEditor.AcceptsTab = true;
             this.txtLyricEditor.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtLyricEditor.Font = new System.Drawing.Font("Microsoft JhengHei UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.txtLyricEditor.Location = new System.Drawing.Point(699, 13);
-            this.txtLyricEditor.Margin = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.txtLyricEditor.Location = new System.Drawing.Point(752, 12);
+            this.txtLyricEditor.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.txtLyricEditor.Multiline = true;
             this.txtLyricEditor.Name = "txtLyricEditor";
             this.txtLyricEditor.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtLyricEditor.Size = new System.Drawing.Size(816, 696);
+            this.txtLyricEditor.Size = new System.Drawing.Size(866, 288);
             this.txtLyricEditor.TabIndex = 1;
             this.toolTip2.SetToolTip(this.txtLyricEditor, "歌詞編輯視窗\r\n每行顯示一個時間碼與歌詞。點選歌詞片段或同步後，游標會移動到對應行。空白行寫成時間碼加一個空格以截斷上一行顯示。");
             this.txtLyricEditor.WordWrap = false;
             // 
             // panelLyricButtons
             // 
-            this.panelLyricButtons.Controls.Add(this.btnExternalEditor);
             this.panelLyricButtons.Controls.Add(this.btnSaveLyric);
+            this.panelLyricButtons.Controls.Add(this.btnExternalEditor);
             this.panelLyricButtons.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelLyricButtons.Location = new System.Drawing.Point(699, 709);
-            this.panelLyricButtons.Margin = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.panelLyricButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
+            this.panelLyricButtons.Location = new System.Drawing.Point(752, 300);
+            this.panelLyricButtons.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.panelLyricButtons.Name = "panelLyricButtons";
-            this.panelLyricButtons.Size = new System.Drawing.Size(816, 83);
+            this.panelLyricButtons.Size = new System.Drawing.Size(866, 84);
             this.panelLyricButtons.TabIndex = 2;
-            // 
-            // btnExternalEditor
-            // 
-            this.btnExternalEditor.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExternalEditor.Location = new System.Drawing.Point(352, 16);
-            this.btnExternalEditor.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.btnExternalEditor.Name = "btnExternalEditor";
-            this.btnExternalEditor.Size = new System.Drawing.Size(280, 52);
-            this.btnExternalEditor.TabIndex = 1;
-            this.btnExternalEditor.Text = "以外部編輯器開啟";
-            this.toolTip1.SetToolTip(this.btnExternalEditor, "以記事本開啟目前檔案");
-            this.toolTip2.SetToolTip(this.btnExternalEditor, "以外部編輯器開啟\r\n儲存未套用的變更，然後以 Windows 記事本開啟檔案，適合大量文字整理。");
-            this.btnExternalEditor.UseVisualStyleBackColor = true;
+            this.panelLyricButtons.WrapContents = false;
             // 
             // btnSaveLyric
             // 
-            this.btnSaveLyric.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSaveLyric.Location = new System.Drawing.Point(644, 16);
-            this.btnSaveLyric.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.btnSaveLyric.Location = new System.Drawing.Point(694, 20);
+            this.btnSaveLyric.Margin = new System.Windows.Forms.Padding(6, 20, 0, 6);
             this.btnSaveLyric.Name = "btnSaveLyric";
             this.btnSaveLyric.Size = new System.Drawing.Size(172, 52);
             this.btnSaveLyric.TabIndex = 2;
@@ -985,19 +985,31 @@ namespace LrcSyncEditor
             this.toolTip2.SetToolTip(this.btnSaveLyric, "儲存\r\n套用文字編輯視窗內容並寫回檔案。重複歌詞組合成多時間碼單行，簽名標籤依設定寫入。");
             this.btnSaveLyric.UseVisualStyleBackColor = true;
             // 
+            // btnExternalEditor
+            // 
+            this.btnExternalEditor.Location = new System.Drawing.Point(402, 20);
+            this.btnExternalEditor.Margin = new System.Windows.Forms.Padding(6, 20, 6, 6);
+            this.btnExternalEditor.Name = "btnExternalEditor";
+            this.btnExternalEditor.Size = new System.Drawing.Size(280, 52);
+            this.btnExternalEditor.TabIndex = 1;
+            this.btnExternalEditor.Text = "以外部編輯器開啟";
+            this.toolTip1.SetToolTip(this.btnExternalEditor, "以記事本開啟目前檔案");
+            this.toolTip2.SetToolTip(this.btnExternalEditor, "以外部編輯器開啟\r\n儲存未套用的變更，然後以 Windows 記事本開啟檔案，適合大量文字整理。");
+            this.btnExternalEditor.UseVisualStyleBackColor = true;
+            // 
             // txtPreview
             // 
             this.txtPreview.BackColor = System.Drawing.Color.White;
             this.txtPreview.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPreview.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtPreview.Font = new System.Drawing.Font("Microsoft JhengHei UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.txtPreview.Location = new System.Drawing.Point(1530, 13);
-            this.txtPreview.Margin = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.txtPreview.Location = new System.Drawing.Point(1634, 12);
+            this.txtPreview.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
             this.txtPreview.Name = "txtPreview";
             this.txtPreview.ReadOnly = true;
             this.tableLyricEditor.SetRowSpan(this.txtPreview, 2);
             this.txtPreview.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.None;
-            this.txtPreview.Size = new System.Drawing.Size(817, 779);
+            this.txtPreview.Size = new System.Drawing.Size(866, 372);
             this.txtPreview.TabIndex = 3;
             this.txtPreview.TabStop = false;
             this.txtPreview.Text = "";
@@ -1011,10 +1023,10 @@ namespace LrcSyncEditor
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.lblStatus,
             this.lblCursor});
-            this.statusStrip.Location = new System.Drawing.Point(0, 1487);
+            this.statusStrip.Location = new System.Drawing.Point(0, 1600);
             this.statusStrip.Name = "statusStrip";
             this.statusStrip.Padding = new System.Windows.Forms.Padding(2, 0, 26, 0);
-            this.statusStrip.Size = new System.Drawing.Size(2374, 42);
+            this.statusStrip.Size = new System.Drawing.Size(2528, 42);
             this.statusStrip.TabIndex = 3;
             this.toolTip2.SetToolTip(this.statusStrip, "狀態列\r\n顯示目前狀態訊息，游標位置資訊與 MDX 計算進度等。");
             // 
@@ -1022,7 +1034,7 @@ namespace LrcSyncEditor
             // 
             this.lblStatus.Margin = new System.Windows.Forms.Padding(0, 8, 0, 4);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(2284, 30);
+            this.lblStatus.Size = new System.Drawing.Size(2500, 30);
             this.lblStatus.Spring = true;
             this.lblStatus.Text = "已就緒。";
             this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1030,7 +1042,7 @@ namespace LrcSyncEditor
             // lblCursor
             // 
             this.lblCursor.Name = "lblCursor";
-            this.lblCursor.Size = new System.Drawing.Size(0, 36);
+            this.lblCursor.Size = new System.Drawing.Size(0, 32);
             // 
             // toolTip2
             // 
@@ -1041,12 +1053,12 @@ namespace LrcSyncEditor
             this.AutoScaleDimensions = new System.Drawing.SizeF(192F, 192F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            this.ClientSize = new System.Drawing.Size(2374, 1529);
+            this.ClientSize = new System.Drawing.Size(2528, 1642);
             this.Controls.Add(this.rootLayout);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HelpButton = true;
-            this.Margin = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.MinimumSize = new System.Drawing.Size(1600, 1000);
+            this.Margin = new System.Windows.Forms.Padding(6, 4, 6, 4);
+            this.MinimumSize = new System.Drawing.Size(1934, 1369);
             this.Name = "MainForm";
             this.Text = "LRC 校對編輯器";
             this.toolTip2.SetToolTip(this, "這是什麼呢?\r\n您按到一個邊界，這是 LRC 校對編輯器的一部份。");
