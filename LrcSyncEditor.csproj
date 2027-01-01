@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B7C1D2E4-3A5F-4C8D-9E1A-2F4B6C8D0A11}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LrcSyncEditor</RootNamespace>
+    <AssemblyName>LrcSyncEditor</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SignatureInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignatureInfoForm.Designer.cs">
+      <DependentUpon>SignatureInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\TimelineControl.cs" />
+    <Compile Include="Audio\AudioBuffer.cs" />
+    <Compile Include="Audio\WaveOutPlayer.cs" />
+    <Compile Include="Audio\MediaFoundationDecoder.cs" />
+    <Compile Include="Core\LrcDocument.cs" />
+    <Compile Include="Core\Spectrogram.cs" />
+    <Compile Include="Core\MdxEngine.cs" />
+    <Compile Include="Core\OrtNative.cs" />
+    <Compile Include="Core\AudioTags.cs" />
+    <Compile Include="Core\FlacEncoder.cs" />
+    <Compile Include="Core\CurveAligner.cs" />
+    <Compile Include="Core\VocalFile.cs" />
+    <Compile Include="Core\FileSignature.cs" />
+    <Compile Include="UI\AnalysisSession.cs" />
+    <Compile Include="UI\LyricSyncController.cs" />
+    <Compile Include="UI\NativeMenu.cs" />
+    <Compile Include="UI\WhatsThisHelp.cs" />
+    <Compile Include="UI\PlaybackController.cs" />
+    <Compile Include="UI\PreviewControl.cs" />
+    <Compile Include="UI\Settings.cs" />
+    <Compile Include="UI\StemController.cs" />
+    <Compile Include="UI\TransportGlyph.cs" />
+    <Compile Include="UI\UndoStack.cs" />
+    <Compile Include="Core\TimelineMath.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="UVR_MDXNET_9482.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="onnxruntime.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="onnxruntime_providers_shared.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="app.config" />
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SignatureInfoForm.resx">
+      <DependentUpon>SignatureInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
