@@ -4,6 +4,8 @@
 
 LrcSyncEditor is a lyric timing editor designed for Windows 10 22H2. It separates the vocal track with an MDX-Net model, draws the vocal curve over the spectrogram, and aligns each LRC line with the exact moment the singer starts to sing, for fully visual, precise correction.
 
+![LrcSyncEditor](docs/screenshot.png)
+
 ## Download
 
 Download the latest release from the [Releases](../../releases) page, extract the .zip file, and run `LrcSyncEditor.exe`.

@@ -4,6 +4,8 @@
 
 LrcSyncEditor 設計為 Windows 10 22H2 平台的歌詞時間碼編輯器。透過 MDX-Net 模型分離人聲軌道，把人聲曲線繪製在聲譜圖上，並把每一行 LRC 歌詞對齊到歌手開口的確切時刻，完全可視化精確校正。
 
+![LrcSyncEditor](docs/screenshot.zh-TW.png)
+
 ## 下載
 
 從 [Releases](../../releases) 頁面下載最新版本，解壓縮 .zip 檔案後執行 `LrcSyncEditor.exe`。
