@@ -10,7 +10,7 @@ Download the latest release from the [Releases](../../releases) page, extract th
 
 ## Language
 
-The user interface is currently available in Traditional Chinese (zh-HK) only.
+The user interface is available in Traditional Chinese, English, Simplified Chinese, and Japanese. It follows the system language by default and can be switched in the Help menu.
 
 ## System requirements
 

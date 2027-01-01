@@ -66,7 +66,7 @@ namespace LrcSyncEditor
             _menu.Create();
             txtLyricEditor.HideSelection = false;
             LoadSettings();
-            if (!_settings.FileExisted) ShowFirstRunHint();
+            ShowFirstRunHint();
             ApplySignatureSettings();
             _menu.RebuildRecent(_recentItems); // 選單在 LoadSettings 前建立，記錄讀入後重建子選單。
             KeyPreview = true;
@@ -1290,7 +1290,7 @@ namespace LrcSyncEditor
             UpdatePreview(false);
         }
 
-        // 第一次執行提示用獨立標籤疊在預覽上方，不寫入預覽內容，不影響預覽邏輯。
+        // 預覽提示用獨立標籤疊在預覽上方，不寫入預覽內容，不影響預覽邏輯。
         private void ShowFirstRunHint()
         {
             _firstRunHint = new Label
