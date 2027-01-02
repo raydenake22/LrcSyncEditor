@@ -26,6 +26,10 @@ LrcSyncEditor 設計為 Windows 10 22H2 平台的歌詞時間碼編輯器。透�
 - 儲存為標準 LRC 檔案。
 - 人聲軌道與曲線儲存在音訊檔案相同位置的 `.vocal` 檔案。
 
+## 從原始碼建置
+
+模型與 ONNX Runtime 二進位檔不包含在此存放庫中。請自行下載 `UVR_MDXNET_9482.onnx`、`onnxruntime.dll` 與 `onnxruntime_providers_shared.dll`（例如取自 Release ZIP），放在專案根目錄、`LrcSyncEditor.csproj` 旁邊，再進行建置。
+
 ## 第三方元件
 
 此版本包含 ONNX Runtime（Microsoft，MIT 授權）與 Ultimate Vocal Remover 專案的 UVR MDX-Net 9482 人聲分離模型。詳細資訊請參閱 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

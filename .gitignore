@@ -365,3 +365,10 @@ FodyWeavers.xsd
 # LrcSyncEditor personal settings and release staging
 *.ini
 release/
+
+# Third-party binaries, not distributed in this repository.
+# Download them separately and place them in the project root;
+# the Release zip already includes them.
+UVR_MDXNET_9482.onnx
+onnxruntime.dll
+onnxruntime_providers_shared.dll
